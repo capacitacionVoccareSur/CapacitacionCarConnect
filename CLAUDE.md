@@ -58,8 +58,11 @@ Reusable CSS classes used throughout the content:
 | `.esc-grid` / `.esc` | Scenario comparison cards |
 | `.flow` / `.fnode` | Flowchart nodes (start, decision, action-g/r/b/a/v, end) |
 | `.acc` (`<details>`) | Accordion sections |
-| `.carousel` / `.car-track` | Image carousel (JS-controlled via `carMove()`) |
+| `.carousel` / `.car-track` | Image carousel: native scroll-snap (touch/trackpad swipe), mouse drag, arrow keys, thumbnails (`#<id>-thumbs`); `carMove()` / `carGoTo()`. The lightbox (`openLb`) can step through carousel photos (←/→, swipe) |
 | `.pdf-viewer` | PDF embed with toolbar (download/open buttons + `<iframe>`) |
 | `.tag.stop/go/neu` | Inline status badges |
 | `.brand-card` | Insurance/service provider cards |
 | `.lb` | Lightbox overlay for image zoom |
+| `.subtabs` / `.subpanel` | Sub-tabs inside a section (`subTab(btn, panelId)`), used to keep each view within one screen |
+
+Layout goal: each tab / sub-tab should fit in the viewport without scrolling (checked at 1366×768) unless unavoidable. Exception chosen by the user: **Bloqueo** and **Plataforma** scroll, with each `.fase` shown as a separate card (scoped CSS `:is(#bloqueo,#plataforma) .fase`) — don't add sub-tabs there. Protocolo robo uses sub-tabs.

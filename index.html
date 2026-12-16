@@ -62,7 +62,7 @@ p{margin:0 0 8px}
 
 /* ── LAYOUT ── */
 main{padding:0}
-section{display:none;padding:20px 0 40px}
+section{display:none;padding:18px 0 12px}
 section.tab-active{display:block}
 /* font bloqueo en adelante */
 :is(#bloqueo,#plataforma,#addiuva,#robo,#plantilla,#documentos){font-size:13px}
@@ -160,6 +160,39 @@ section.tab-active{display:block}
 .st-body b{color:var(--text)}
 .st-title{font-weight:700;color:var(--text);display:block;margin-bottom:2px;font-size:13px}
 
+/* Sub-pestañas dentro de una sección */
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.subtab-btn{font-family:"Inter",sans-serif;font-size:12.5px;font-weight:500;padding:5px 12px;
+  border-radius:999px;border:1px solid var(--border);background:var(--paper);
+  color:var(--text-soft);cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.subtab-btn:hover{border-color:var(--border-s);color:var(--text)}
+.subtab-btn.active{background:var(--cyan-lite);border-color:var(--cyan);color:var(--cyan);font-weight:600}
+.subpanel{display:none}
+.subpanel.active{display:block}
+.subpanel>.fase:first-child{border-top:none;padding-top:0}
+
+/* Bloqueo y Plataforma: cada bloque como tarjeta con encabezado */
+:is(#bloqueo,#plataforma) .fase{border:1px solid var(--border-s);border-radius:var(--r);
+  padding:0;margin:0 0 20px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}
+:is(#bloqueo,#plataforma) .fase-head{background:var(--surface);border-bottom:1px solid var(--border);
+  padding:10px 16px}
+:is(#bloqueo,#plataforma) .fase-num{background:var(--paper);border:1px solid var(--border-s);
+  border-radius:4px;padding:2px 7px}
+:is(#bloqueo,#plataforma) .fase-body{padding:14px 16px}
+:is(#bloqueo,#plataforma) .fase-body .esc-grid:first-child{margin-top:0}
+:is(#bloqueo,#plataforma) .fase-body .esc-grid:last-child{margin-bottom:0}
+:is(#bloqueo,#plataforma)>.nota{margin:0 0 20px}
+/* Acentos de color por bloque */
+.ac-cyan{--ac:var(--cyan);--ac-lite:var(--cyan-lite)}
+.ac-amber{--ac:var(--amber);--ac-lite:var(--amber-lite)}
+.ac-green{--ac:var(--green);--ac-lite:var(--green-lite)}
+.ac-vio{--ac:var(--vio);--ac-lite:var(--vio-lite)}
+:is(#bloqueo,#plataforma) .fase[class*="ac-"]{border-left:5px solid var(--ac)}
+:is(#bloqueo,#plataforma) .fase[class*="ac-"] .fase-head{background:var(--ac-lite);
+  border-bottom-color:color-mix(in srgb,var(--ac) 25%,transparent)}
+:is(#bloqueo,#plataforma) .fase[class*="ac-"] .fase-num{background:var(--ac);border-color:var(--ac);color:#fff}
+:is(#bloqueo,#plataforma) .fase[class*="ac-"] .fase-head h3{color:var(--ac)}
+
 /* Notas */
 .nota{border-radius:0;padding:7px 12px;margin:8px 0;border-left:3px solid;background:transparent}
 .nota .nt{font-size:11px;font-weight:700;display:block;margin-bottom:3px;
@@ -246,20 +279,38 @@ td.k{font-weight:600;color:var(--text)}
 
 /* Carrusel */
 .carousel{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--border);background:var(--paper)}
-.car-track{display:flex;transition:transform .36s cubic-bezier(.4,0,.2,1);will-change:transform}
-.car-track .gal-card{min-width:100%;flex:none;border-radius:0;border:none;cursor:default}
-.car-track .gal-card .gal-img{aspect-ratio:unset;height:200px;object-fit:contain;background:var(--surface);cursor:zoom-in}
-.car-track .gal-card .gal-img-ph{aspect-ratio:unset;height:240px;cursor:zoom-in}
-.car-btn{position:absolute;top:calc(50% - 18px);transform:translateY(-50%);
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;outline:none;
+  -webkit-overflow-scrolling:touch}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{box-shadow:inset 0 0 0 2px var(--cyan)}
+.car-track.dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
+.car-track .gal-card{min-width:100%;flex:none;border-radius:0;border:none;cursor:inherit;
+  scroll-snap-align:center;scroll-snap-stop:always}
+.car-track .gal-card .gal-img{aspect-ratio:unset;height:300px;object-fit:contain;background:var(--surface);
+  cursor:zoom-in;-webkit-user-drag:none;user-select:none}
+.car-track.dragging .gal-card .gal-img{cursor:grabbing}
+.car-track .gal-card .gal-img-ph{aspect-ratio:unset;height:300px;cursor:zoom-in}
+.car-btn{position:absolute;top:150px;transform:translateY(-50%);
   background:rgba(255,255,255,.9);border:1px solid var(--border);border-radius:50%;
   width:32px;height:32px;font-size:17px;cursor:pointer;display:flex;align-items:center;
   justify-content:center;z-index:4;transition:.15s;line-height:1;color:var(--text-soft)}
 .car-btn:hover{background:var(--cyan);color:#fff;border-color:var(--cyan)}
 .car-prev{left:8px}.car-next{right:8px}
-.car-dots{display:flex;justify-content:center;gap:5px;padding:7px 0 3px}
-.car-dot{width:6px;height:6px;border-radius:50%;background:var(--border-s);cursor:pointer;border:none;padding:0;transition:.15s}
-.car-dot.active{background:var(--cyan);transform:scale(1.2)}
-.car-counter{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);text-align:center;padding-bottom:5px}
+.car-thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;scrollbar-width:thin;
+  border-top:1px solid var(--border);background:var(--surface);scroll-behavior:smooth}
+.car-thumb{flex:none;width:76px;height:50px;border:2px solid transparent;border-radius:6px;padding:0;
+  overflow:hidden;background:var(--paper);cursor:pointer;opacity:.5;position:relative;
+  transition:opacity .2s,border-color .2s,transform .2s}
+.car-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+.car-thumb span{position:absolute;left:3px;top:3px;font:700 9px/1.3 "Inter",sans-serif;color:#fff;
+  background:rgba(0,0,0,.6);border-radius:3px;padding:0 4px}
+.car-thumb:hover{opacity:.85}
+.car-thumb.active{opacity:1;border-color:var(--cyan);transform:translateY(-1px)}
+.car-counter{position:absolute;top:10px;right:12px;z-index:4;font-size:10px;font-weight:600;
+  letter-spacing:.06em;color:var(--text-soft);background:rgba(255,255,255,.9);
+  border:1px solid var(--border);border-radius:999px;padding:2px 8px}
+.car-hint{font-size:11px;color:var(--text-dim);margin:6px 0 0}
 
 /* Lightbox */
 .lb{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.92);
@@ -276,6 +327,15 @@ td.k{font-weight:600;color:var(--text)}
 .lb-close:hover{background:rgba(255,255,255,.2)}
 .lb-cap{font-size:11px;letter-spacing:.06em;text-transform:uppercase;
   color:#8A96BC;text-align:center;max-width:60ch}
+.lb img{transition:opacity .18s}
+.lb img.fading{opacity:0}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);display:none;z-index:301;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;
+  width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer;
+  align-items:center;justify-content:center;transition:.15s}
+.lb-nav:hover{background:rgba(255,255,255,.22)}
+.lb-prev{left:18px}.lb-next{right:18px}
+.lb.has-nav .lb-nav{display:flex}
 
 /* FASES ROBO con número */
 .fase-big{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);
@@ -323,7 +383,7 @@ footer a:hover{color:var(--cyan)}
 .tab-panel{flex:1;overflow-y:auto;background:var(--paper);min-height:0}
 
 @media print{.tabbar,footer,.pdf-bar,.pdf-sm,.pdf-lg{display:none!important}
-  .acc-body{display:block!important}section{display:block!important}}
+  .acc-body{display:block!important}section,.subpanel{display:block!important}.subtabs{display:none!important}}
 @media(max-width:640px){
   .brand-name{font-size:16px}
   .sec-head .shn{display:none}.esc-grid{grid-template-columns:1fr}
@@ -404,15 +464,24 @@ footer a:hover{color:var(--cyan)}
           </p>
         </div>
       </div>
+
+      <div class="nota warn" style="margin:10px 0 0;font-size:13px">
+        <span class="nt">Afiliado no valida en SOA (chasis / placa / c&eacute;dula)</span>
+        Se carga <b>manual</b>. <b>No</b> cargarlo como <b>Volkswagen</b> ni en otra cuenta de un piloto diferente. En ambos casos se <b>escala a filial</b>:
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
+          <div style="border-left:2px solid var(--red);padding:2px 0 2px 8px;font-size:12.5px;line-height:1.45">
+            <b>No valida en plataforma</b><br>Escalar para saber <b>si avanzamos</b>.
+          </div>
+          <div style="border-left:2px solid var(--green);padding:2px 0 2px 8px;font-size:12.5px;line-height:1.45">
+            <b>S&iacute; valida en plataforma</b><br>Validaci&oacute;n confirmada: <b>se avanza</b> y se informa a filial.
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- SOA -->
     <div style="display:flex;flex-direction:column;gap:7px">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);margin-bottom:2px">Registro SOA — Validar por VIN / cédula / nombre</div>
-      <div class="nota info" style="margin:0;font-size:13px">
-        <span class="nt">Afiliado no valida en base</span>
-        Crear <b>manual</b> y escalar a <b>filial</b>.
-      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);margin-bottom:2px">Registro SOA — Validar por chasis / placa / cédula</div>
       <div class="nota stop" style="margin:0;font-size:13px">
         <span class="nt">Tipo de asistencia</span>
         Seleccionar <b>Bloqueo / Desbloqueo</b>. <b>NO</b> "Referencia".
@@ -421,15 +490,13 @@ footer a:hover{color:var(--cyan)}
         <span class="nt">Proveedor en SOA</span>
         Al finalizar el procedimiento de bloqueo, asignar <b>Proveedor bloqueo - desbloqueo</b> en SOA.
       </div>
-      <details class="acc" style="margin-top:2px">
-        <summary style="font-size:12.5px">Ver pantalla SOA</summary>
-        <div class="acc-body" style="padding:8px 0 4px">
-          <div class="gal-card" onclick="openLb('img/cap-soa.png','Pantalla SOA — validacion y creacion de asistencia')" style="border-radius:var(--r);overflow:hidden">
-            <img class="gal-img" src="img/cap-soa.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="SOA" style="aspect-ratio:unset;height:170px;object-fit:contain;background:#F0F2F7">
-            <div class="gal-img-ph" style="display:none"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>cap-soa.png</span></div>
-          </div>
+      <div style="margin-top:2px">
+        <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px">Pantalla SOA &mdash; servicio <b style="color:var(--text-soft)">Bloqueo y desbloqueo</b> (click para ampliar)</div>
+        <div class="gal-card" onclick="openLb('img/cap-soa.png','Pantalla SOA — validacion y creacion de asistencia')" style="border-radius:var(--r);overflow:hidden">
+          <img class="gal-img" src="img/cap-soa.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Pantalla SOA" style="aspect-ratio:unset;height:190px;object-fit:contain;background:#F0F2F7">
+          <div class="gal-img-ph" style="display:none"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>cap-soa.png</span></div>
         </div>
-      </details>
+      </div>
     </div>
 
   </div>
@@ -443,14 +510,14 @@ footer a:hover{color:var(--cyan)}
     <span class="shn">Verificacion obligatoria antes de ejecutar.</span>
   </div>
 
-  <div class="nota stop" data-unit style="margin-bottom:20px">
+  <div class="nota stop" data-unit>
     <span class="nt">Regla de oro</span>
     Los bloqueos solo se pueden dar al <b>titular de la cuenta</b>. No a familiares ni terceros <em>(salvo situación de robo o emergencia)</em>.
     <b>NUNCA bloquear vehículos en movimiento.</b>
   </div>
 
   <!-- MAPA BLOQUEO -->
-  <div class="fase" data-unit>
+  <div class="fase ac-cyan" data-unit>
     <div class="fase-head">
       <span class="fase-num">BLOQUEO</span>
       <h3>Fase A &mdash; Validacion del cliente</h3>
@@ -459,7 +526,7 @@ footer a:hover{color:var(--cyan)}
       <div class="esc-grid">
         <div class="esc c-cyan">
           <span class="esc-label">Paso 1 &mdash; Busqueda en sistema</span>
-          Solicitar: numero de chasis, cedula o nombre completo para verificar registro en Carconnect.
+          Solicitar <b>chasis, placa o cedula</b> para verificar en SOA. Si no valida, revisar en <b>plataforma</b> (ver regla en <em>Saludo y SOA</em>).
         </div>
         <div class="esc c-cyan">
           <span class="esc-label">Paso 2 &mdash; Validacion de identidad</span>
@@ -473,13 +540,22 @@ footer a:hover{color:var(--cyan)}
         <div class="esc c-cyan">
           <span class="esc-label">Paso 3 &mdash; Registrar motivo</span>
           Solicitar al cliente la razon del bloqueo: robo, zona peligrosa, precaucion, etc.
+          <div style="border-left:2px solid var(--green);padding:2px 0 2px 8px;margin-top:8px;font-size:12.5px;line-height:1.45">
+            <b>Bloqueo de prueba: se avanza.</b> Informar que si se piden bloqueos <b>recurrentes</b> pueden presentarse problemas en el vehiculo.
+          </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- GRUPOS QUE REQUIEREN ESCALAMIENTO -->
+  <div class="nota stop">
+    <span class="nt">Escalamiento obligatorio a Operaciones (Filial Ecuador)</span>
+    Cualquier solicitud de bloqueo (llamada o correo) de <b>Impoventura Test Drive</b>, <b>Transvefatec</b>, <b>Test Drive</b> o <b>Impoventura</b>:
+    <b>NO ejecutar el bloqueo directamente.</b> Escalar de inmediato para que Operaciones confirme si amerita o no la ejecución.
+  </div>
   <!-- ESCENARIOS BLOQUEO -->
-  <div class="fase" data-unit>
+  <div class="fase ac-amber" data-unit>
     <div class="fase-head">
       <span class="fase-num">BLOQUEO</span>
       <h3>Fase B &mdash; Evaluacion tecnica (3 escenarios)</h3>
@@ -544,9 +620,9 @@ footer a:hover{color:var(--cyan)}
   </div>
 
   <!-- MAPA DESBLOQUEO -->
-  <div class="fase" data-unit>
+  <div class="fase ac-green" data-unit>
     <div class="fase-head">
-      <span class="fase-num" style="border-color:var(--green);color:var(--green-d)">DESBLOQUEO</span>
+      <span class="fase-num">DESBLOQUEO</span>
       <h3>Protocolo de desbloqueo &mdash; segun origen del bloqueo</h3>
     </div>
     <div class="fase-body">
@@ -581,9 +657,9 @@ footer a:hover{color:var(--cyan)}
   </div>
 
   <!-- CREDENCIALES FINANCIERAS -->
-  <div class="fase" data-unit>
+  <div class="fase ac-vio" data-unit>
     <div class="fase-head">
-      <span class="fase-num" style="border-color:var(--vio);color:var(--vio)">CORREO</span>
+      <span class="fase-num">CORREO</span>
       <h3>Credenciales &mdash; Solicitudes de bloqueo de financieras</h3>
     </div>
     <div class="fase-body">
@@ -612,19 +688,6 @@ footer a:hover{color:var(--cyan)}
     </div>
   </div>
 
-  <!-- GRUPOS QUE REQUIEREN ESCALAMIENTO -->
-  <div class="nota stop" data-unit style="margin-bottom:20px">
-    <span class="nt">Grupos que requieren escalamiento obligatorio a Operaciones</span>
-    <p style="margin:4px 0 10px">En caso de recibir <b>cualquier solicitud de bloqueo</b> (llamada o correo) de los siguientes grupos, <b>NO ejecutar el bloqueo directamente</b>. Escalar de manera inmediata a la <b>Filial Ecuador</b> para su revisión y validación:</p>
-    <ul class="lst" style="margin:6px 0 10px">
-      <li><b>Impoventura Test Drive</b></li>
-      <li><b>Transvefatec</b></li>
-      <li><b>Test Drive</b></li>
-      <li><b>Impoventura</b></li>
-    </ul>
-    <p style="margin:0;font-size:13.5px">El objetivo es confirmar si la solicitud amerita o no la ejecución del bloqueo. Bajo ninguna circunstancia se deberá realizar el bloqueo de forma directa sin contar previamente con la validación de Operaciones.</p>
-  </div>
-
 </section>
 
 <!-- ══ 04 · PLATAFORMA ══ -->
@@ -636,7 +699,7 @@ footer a:hover{color:var(--cyan)}
   </div>
 
   <!-- ACCESO PLATAFORMA GPS -->
-  <div class="fase" data-unit>
+  <div class="fase ac-cyan" data-unit>
     <div class="fase-head">
       <span class="fase-num">ACCESO</span>
       <h3>Acceso a la plataforma GPS &mdash; Bloqueo remoto</h3>
@@ -666,9 +729,9 @@ footer a:hover{color:var(--cyan)}
   </div>
 
   <!-- HERRAMIENTAS -->
-  <div class="fase" data-unit>
+  <div class="fase ac-vio" data-unit>
     <div class="fase-head">
-      <span class="fase-num" style="border-color:var(--blue);color:var(--blue)">SISTEMA</span>
+      <span class="fase-num">SISTEMA</span>
       <h3>Herramientas y navegacion</h3>
     </div>
     <div class="fase-body">
@@ -710,14 +773,14 @@ footer a:hover{color:var(--cyan)}
   </div>
 
   <!-- GALERIA -->
-  <div class="fase" data-unit>
+  <div class="fase ac-amber" data-unit>
     <div class="fase-head">
-      <span class="fase-num" style="border-color:var(--blue);color:var(--blue)">GALERIA</span>
+      <span class="fase-num">GALERIA</span>
       <h3>Proceso en plataforma &mdash; capturas de pantalla</h3>
     </div>
     <div class="fase-body">
       <div class="carousel" id="car-plat-wrap">
-        <div class="car-track" id="car-plat">
+        <div class="car-track" id="car-plat" tabindex="0" aria-label="Capturas de la plataforma: use las flechas del teclado o deslice">
 
           <div class="gal-card">
             <img class="gal-img" src="img/cap-01.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Pantalla principal" onclick="openLb('img/cap-01.png','Pantalla principal — Vista general de organizaciones y busqueda de clientes')">
@@ -770,16 +833,17 @@ footer a:hover{color:var(--cyan)}
         </div>
         <button class="car-btn car-prev" onclick="carMove('car-plat',this,-1)" aria-label="Anterior">&#8249;</button>
         <button class="car-btn car-next" onclick="carMove('car-plat',this,1)" aria-label="Siguiente">&#8250;</button>
-        <div class="car-dots" id="car-plat-dots"></div>
         <div class="car-counter" id="car-plat-count"></div>
+        <div class="car-thumbs" id="car-plat-thumbs"></div>
       </div>
+      <p class="car-hint">Deslice o arrastre para pasar de foto, use las flechas del teclado o elija una miniatura. Click en la imagen para ampliarla.</p>
     </div>
   </div>
 
   <!-- MARCAS -->
-  <div class="fase" data-unit>
+  <div class="fase ac-green" data-unit>
     <div class="fase-head">
-      <span class="fase-num" style="border-color:var(--blue);color:var(--blue)">MARCAS</span>
+      <span class="fase-num">MARCAS</span>
       <h3>Marcas de vehiculos en plataforma</h3>
     </div>
     <div class="fase-body">
@@ -908,7 +972,10 @@ footer a:hover{color:var(--cyan)}
     <span class="shn">Servicios, limites y exclusiones.</span>
   </div>
 
-  <p class="lead">Servicios disponibles <b>24/7</b> en el territorio nacional (principales ciudades, excluye Galápagos).</p>
+  <div class="nota info" data-unit style="margin:0 0 12px">
+    <span class="nt">Repaso de coberturas</span>
+    El plan <b>no cubre solo el bloqueo</b>: tambien incluye <b>asistencia vial</b> &mdash; grua, auxilio vial (paso de corriente, neumatico y <b>cerrajeria</b> <span class="tag go">Incluido</span>), envio de gasolina y ambulancia.
+  </div>
 
   <!-- TABLA -->
   <div class="fase" data-unit>
@@ -928,7 +995,7 @@ footer a:hover{color:var(--cyan)}
               <td>$100</td><td>2 por año<br><small style="color:var(--text-soft)">1 por evento</small></td>
             </tr>
             <tr>
-              <td class="k">Auxilio Vial<br><small style="font-weight:400;color:var(--text-soft)">Paso de corriente · Cambio de neumatico · Cerrajeria</small></td>
+              <td class="k">Auxilio Vial<br><small style="font-weight:400;color:var(--text-soft)">Paso de corriente · Cambio de neumatico · <b style="color:var(--text)">Cerrajeria</b> <span class="tag go">Incluido</span></small></td>
               <td>$50</td><td>3 por año<br><small style="color:var(--text-soft)">1 por evento</small></td>
             </tr>
             <tr>
@@ -947,7 +1014,7 @@ footer a:hover{color:var(--cyan)}
 
   <div class="nota info" data-unit>
     <span class="nt">Ámbito territorial</span>
-    Servicio en Ecuador, perímetro urbano de principales ciudades. <b>Excluye Galápagos.</b> No opera bajo modalidad de reembolso.
+    Servicio <b>24/7</b> en Ecuador, perímetro urbano de principales ciudades. <b>Excluye Galápagos.</b> No opera bajo modalidad de reembolso.
   </div>
 
 </section>
@@ -995,6 +1062,13 @@ footer a:hover{color:var(--cyan)}
     </div>
   </details>
 
+  <div class="subtabs">
+    <button class="subtab-btn active" onclick="subTab(this,'rb-f1')">F1 · Validación de identidad</button>
+    <button class="subtab-btn" onclick="subTab(this,'rb-f2')">F2 · Diagnóstico de señal</button>
+    <button class="subtab-btn" onclick="subTab(this,'rb-f35')">F3–F5 · Seguimiento y cierre</button>
+  </div>
+
+  <div class="subpanel active" id="rb-f1">
   <!-- FASE 1 -->
   <div class="fase-big" data-unit>
     <div class="fn"><span>F1</span></div>
@@ -1015,6 +1089,9 @@ footer a:hover{color:var(--cyan)}
     </div>
   </div>
 
+  </div>
+
+  <div class="subpanel" id="rb-f2">
   <!-- FASE 2 -->
   <div class="fase-big" data-unit>
     <div class="fn"><span>F2</span></div>
@@ -1042,6 +1119,9 @@ footer a:hover{color:var(--cyan)}
     </div>
   </div>
 
+  </div>
+
+  <div class="subpanel" id="rb-f35">
   <!-- FASE 3 -->
   <div class="fase-big" data-unit>
     <div class="fn"><span>F3</span></div>
@@ -1103,6 +1183,7 @@ footer a:hover{color:var(--cyan)}
         </div>
       </details>
     </div>
+  </div>
   </div>
 
 </section>
@@ -1247,6 +1328,8 @@ footer a:hover{color:var(--cyan)}
 
 <div class="lb" id="lb" onclick="closeLb()">
   <button class="lb-close" onclick="closeLb()" aria-label="Cerrar">&times;</button>
+  <button class="lb-nav lb-prev" onclick="event.stopPropagation();lbStep(-1)" aria-label="Foto anterior">&#8249;</button>
+  <button class="lb-nav lb-next" onclick="event.stopPropagation();lbStep(1)" aria-label="Foto siguiente">&#8250;</button>
   <div class="lb-inner" onclick="event.stopPropagation()">
     <img id="lb-img" src="" alt="">
   </div>
@@ -1260,8 +1343,16 @@ function switchTab(id){
   document.getElementById(id).classList.add('tab-active');
   document.querySelector('[onclick="switchTab(\''+id+'\')"]').classList.add('active');
   document.querySelector('.tab-panel').scrollTop=0;
+  var car=document.getElementById('car-plat');
+  if(car&&window.carGoTo&&document.getElementById(id).contains(car)) carGoTo('car-plat',+car.dataset.current||0,true);
 }
 switchTab('saludo');
+function subTab(btn,id){
+  var sec=btn.closest('section');
+  sec.querySelectorAll('.subtab-btn').forEach(function(b){b.classList.toggle('active',b===btn);});
+  sec.querySelectorAll('.subpanel').forEach(function(p){p.classList.toggle('active',p.id===id);});
+  document.querySelector('.tab-panel').scrollTop=0;
+}
 (function(){
   var wo=[];
   window.addEventListener('beforeprint',function(){wo=[];document.querySelectorAll('details.acc').forEach(function(d,i){wo[i]=d.open;d.open=true;});});
@@ -1269,51 +1360,105 @@ switchTab('saludo');
 })();
 // Carrusel
 (function(){
+  // Desplazamiento nativo con scroll-snap (touch y trackpad); arrastre con mouse por JS.
+  function current(track){
+    return track.clientWidth ? Math.round(track.scrollLeft/track.clientWidth) : 0;
+  }
+  function goTo(id,idx,instant){
+    var track=document.getElementById(id);
+    var total=track.children.length;
+    idx=(idx+total)%total;
+    track.scrollTo({left:idx*track.clientWidth,behavior:instant?'auto':'smooth'});
+    sync(id,idx);
+  }
+  function sync(id,idx){
+    var track=document.getElementById(id);
+    var total=track.children.length;
+    track.dataset.current=idx;
+    var thumbs=document.getElementById(id+'-thumbs');
+    if(thumbs){
+      var ts=thumbs.children;
+      for(var i=0;i<ts.length;i++) ts[i].classList.toggle('active',i===idx);
+      var t=ts[idx];
+      if(t){ // mantener visible la miniatura activa sin mover la página
+        var l=t.offsetLeft-thumbs.offsetLeft, r=l+t.offsetWidth;
+        if(l<thumbs.scrollLeft) thumbs.scrollLeft=l-10;
+        else if(r>thumbs.scrollLeft+thumbs.clientWidth) thumbs.scrollLeft=r-thumbs.clientWidth+10;
+      }
+    }
+    var countEl=document.getElementById(id+'-count');
+    if(countEl) countEl.textContent=(idx+1)+' / '+total;
+  }
   function initCar(id){
     var track=document.getElementById(id);
     if(!track) return;
     var slides=track.children,total=slides.length;
-    track.dataset.current='0';
-    var dotsEl=document.getElementById(id+'-dots');
-    var countEl=document.getElementById(id+'-count');
+    var thumbs=document.getElementById(id+'-thumbs');
     for(var i=0;i<total;i++){
-      var d=document.createElement('button');d.className='car-dot'+(i===0?' active':'');
-      d.dataset.idx=i;
-      d.addEventListener('click',(function(idx){return function(){goTo(id,idx);};})(i));
-      dotsEl.appendChild(d);
+      var img=slides[i].querySelector('.gal-img');
+      if(img) img.draggable=false;
+      if(!thumbs) continue;
+      var b=document.createElement('button');
+      b.className='car-thumb';
+      b.setAttribute('aria-label','Ver captura '+(i+1));
+      b.innerHTML='<img alt="" src="'+(img?img.getAttribute('src'):'')+'"><span>'+(i<9?'0':'')+(i+1)+'</span>';
+      b.addEventListener('click',(function(idx){return function(){goTo(id,idx);};})(i));
+      thumbs.appendChild(b);
     }
-    if(countEl) countEl.textContent='1 / '+total;
-  }
-  function goTo(id,idx){
-    var track=document.getElementById(id);
-    var total=track.children.length;
-    idx=(idx+total)%total;
-    track.dataset.current=idx;
-    track.style.transform='translateX(-'+(idx*100)+'%)';
-    var dots=document.querySelectorAll('#'+id+'-dots .car-dot');
-    dots.forEach(function(d,i){d.classList.toggle('active',i===idx);});
-    var countEl=document.getElementById(id+'-count');
-    if(countEl) countEl.textContent=(idx+1)+' / '+total;
+    sync(id,0);
+
+    var raf=0;
+    track.addEventListener('scroll',function(){
+      if(raf) return;
+      raf=requestAnimationFrame(function(){raf=0;
+        var idx=current(track);
+        if(idx!==+track.dataset.current) sync(id,idx);
+      });
+    },{passive:true});
+
+    track.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();goTo(id,current(track)+1);}
+      else if(e.key==='ArrowLeft'){e.preventDefault();goTo(id,current(track)-1);}
+    });
+
+    // Arrastre con mouse (el touch ya desliza de forma nativa)
+    var down=false,moved=false,startX=0,startScroll=0,startIdx=0,lastX=0,lastT=0,vel=0;
+    track.addEventListener('pointerdown',function(e){
+      if(e.pointerType!=='mouse'||e.button!==0) return;
+      down=true;moved=false;startX=lastX=e.clientX;lastT=e.timeStamp;vel=0;
+      startScroll=track.scrollLeft;startIdx=current(track);
+    });
+    window.addEventListener('pointermove',function(e){
+      if(!down) return;
+      var dx=e.clientX-startX;
+      if(!moved&&Math.abs(dx)>5){moved=true;track.classList.add('dragging');}
+      if(!moved) return;
+      var dt=e.timeStamp-lastT||1;vel=(e.clientX-lastX)/dt;lastX=e.clientX;lastT=e.timeStamp;
+      track.scrollLeft=startScroll-dx;
+    });
+    window.addEventListener('pointerup',function(e){
+      if(!down) return;
+      down=false;
+      if(!moved) return;
+      track.classList.remove('dragging');
+      var dx=e.clientX-startX, w=track.clientWidth, idx=startIdx;
+      if(dx<-w*0.2||vel<-0.4) idx=startIdx+1;
+      else if(dx>w*0.2||vel>0.4) idx=startIdx-1;
+      idx=Math.max(0,Math.min(total-1,idx));
+      goTo(id,idx);
+    });
+    // Si hubo arrastre, el click al soltar no debe abrir la imagen
+    track.addEventListener('click',function(e){
+      if(moved){e.stopPropagation();e.preventDefault();moved=false;}
+    },true);
+    window.addEventListener('resize',function(){goTo(id,+track.dataset.current||0,true);});
   }
   window.carMove=function(id,btn,dir){
     var track=document.getElementById(id);
-    goTo(id,parseInt(track.dataset.current||0)+dir);
+    goTo(id,current(track)+dir);
   };
+  window.carGoTo=goTo;
   document.addEventListener('DOMContentLoaded',function(){initCar('car-plat');});
-  // Swipe touch
-  (function(){
-    var startX=0,track=null;
-    document.addEventListener('touchstart',function(e){
-      var t=e.target.closest('.car-track');if(!t)return;
-      track=t;startX=e.touches[0].clientX;
-    },{passive:true});
-    document.addEventListener('touchend',function(e){
-      if(!track)return;
-      var dx=e.changedTouches[0].clientX-startX;
-      if(Math.abs(dx)>40) carMove(track.id,null,dx<0?1:-1);
-      track=null;
-    },{passive:true});
-  })();
 })();
 function copyPlantilla(btn){
   var txt="Expediente: \nAsistencia: \nAfiliado: \nC.I.: \nCuenta: CARCONNECT S.A.\nPlan: ASISTENCIA VIAL CARCONNECT\nServicio: BLOQUEO / DESBLOQUEO (elegir solo uno al enviar)\nUbicación de la ejecución: https://maps.app.goo.gl/\nCaptura del proceso realizado: ";
@@ -1324,18 +1469,66 @@ function copyPlantilla(btn){
     setTimeout(function(){btn.innerHTML=orig;btn.style.background='';btn.style.borderColor='';btn.style.color='';},2200);
   });
 }
+// Lightbox: si la imagen pertenece al carrusel, permite pasar entre fotos
+var lbList=[],lbIdx=-1;
+function lbGallery(){
+  return Array.prototype.map.call(document.querySelectorAll('#car-plat .gal-card'),function(card){
+    var img=card.querySelector('.gal-img'),b=card.querySelector('.gal-cap b');
+    var cap=card.querySelector('.gal-cap');
+    var rest=cap?cap.textContent.replace(b?b.textContent:'','').trim():'';
+    return {src:img.getAttribute('src'),cap:(b?b.textContent:'')+(rest?' — '+rest:'')};
+  });
+}
+function lbShow(src,cap){
+  var im=document.getElementById('lb-img');
+  document.getElementById('lb-cap').textContent=cap||'';
+  if(im.getAttribute('src')===src) return;
+  im.classList.add('fading');
+  setTimeout(function(){
+    im.onload=im.onerror=function(){im.classList.remove('fading');};
+    im.src=src;
+  },120);
+}
 function openLb(src,cap){
   var lb=document.getElementById('lb');
-  document.getElementById('lb-img').src=src;
-  document.getElementById('lb-cap').textContent=cap||'';
+  lbList=lbGallery();
+  lbIdx=-1;
+  var file=function(s){return decodeURIComponent(String(s).split(/[\/\\]/).pop());};
+  for(var i=0;i<lbList.length;i++) if(file(lbList[i].src)===file(src)){lbIdx=i;break;}
+  lb.classList.toggle('has-nav',lbIdx>-1);
+  var im=document.getElementById('lb-img');
+  im.classList.remove('fading');im.src=lbIdx>-1?lbList[lbIdx].src:src;
+  document.getElementById('lb-cap').textContent=(lbIdx>-1?(lbIdx+1)+' / '+lbList.length+' · ':'')+(cap||'');
   lb.classList.add('open');
   document.body.style.overflow='hidden';
+}
+function lbStep(d){
+  if(lbIdx<0) return;
+  lbIdx=(lbIdx+d+lbList.length)%lbList.length;
+  var it=lbList[lbIdx];
+  lbShow(it.src,(lbIdx+1)+' / '+lbList.length+' · '+it.cap);
+  if(window.carGoTo) carGoTo('car-plat',lbIdx,true); // el carrusel queda en la misma foto al cerrar
 }
 function closeLb(){
   document.getElementById('lb').classList.remove('open');
   document.body.style.overflow='';
 }
-document.addEventListener('keydown',function(e){if(e.key==='Escape') closeLb();});
+document.addEventListener('keydown',function(e){
+  if(!document.getElementById('lb').classList.contains('open')) return;
+  if(e.key==='Escape') closeLb();
+  else if(e.key==='ArrowRight'){e.preventDefault();lbStep(1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();lbStep(-1);}
+});
+// Deslizar con el dedo en la vista ampliada
+(function(){
+  var lb=document.getElementById('lb'),x0=null,y0=0;
+  lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  lb.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){lbStep(dx<0?1:-1);}
+  },{passive:true});
+})();
 function tgl(id,btn){
   var f=document.getElementById(id),exp=f.classList.contains('pdf-lg');
   if(exp){f.classList.remove('pdf-lg');f.classList.add('pdf-sm');
