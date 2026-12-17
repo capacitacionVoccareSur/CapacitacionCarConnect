@@ -7,380 +7,300 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F3460'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-size='10' font-weight='800' fill='%2300B4D8'%3ECC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#18191F; --ink-2:#1E222E; --ink-3:#252A38; --line:#DDE1EC;
-  --paper:#ffffff; --card:#ffffff; --surface:#F7F8FA;
-  --text:#18191F; --text-soft:#505570; --text-dim:#9099B4;
-  --border:#DDE1EC; --border-s:#C8CEDC;
-  --cyan:#0969A2; --cyan-d:#0969A2; --cyan-lite:#EEF5FF;
-  --amber:#9A6700; --amber-d:#7A5000; --amber-lite:#FFFBEF;
-  --red:#CF222E; --red-d:#922B21; --red-lite:#FFF5F5;
-  --green:#1A7F37; --green-d:#0E5230; --green-lite:#F3FBF5;
-  --blue:#0969A2; --vio:#6D28D9; --vio-lite:#F5F3FF;
-  --shadow:0 1px 2px rgba(0,0,0,.04),0 3px 8px -3px rgba(0,0,0,.08);
-  --r:8px; --maxw:960px; --toc-h:42px;
+  /* Estilo: manual de operaciones. Paleta "teal on paper" + Source Serif 4 / Libre Franklin
+     (sorteadas con taste-skill para un servicio). El lima de la marca queda solo en el logo. */
+  --f-body:"Libre Franklin",system-ui,sans-serif;
+  --f-head:"Libre Franklin",system-ui,sans-serif;          /* etiquetas y controles */
+  --f-display:"Source Serif 4",Georgia,serif;              /* títulos y guion */
+  --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --bg:#f7f9f8; --paper:#ffffff; --card:#ffffff; --surface:#ebf0ee;
+  --ink:#06525c; --ink-2:#043f47; --ink-3:#205d66; --line:#d6e0dd;
+  --text:#1b3236; --text-soft:#3f5559; --text-dim:#5b6f73;
+  --border:#d6e0dd; --border-s:#bccbc7;
+  --brand:#8DC63F;
+  /* Semánticos: solo para avisos */
+  --red:#b42318; --red-d:#8f1d14; --red-lite:#fdf1f0; --red-line:#f0cbc6;
+  --amber:#8a5a00; --amber-d:#6b4600; --amber-lite:#fcf6e8; --amber-line:#ead9b0;
+  --green:#1f6b3a; --green-d:#185530; --green-lite:#eef6f1; --green-line:#c6dfcf;
+  /* Alias heredados: todo lo que era cian o violeta pasa a la tinta */
+  --cyan:var(--ink); --cyan-d:var(--ink); --cyan-lite:var(--surface); --blue:var(--ink);
+  --vio:var(--ink); --vio-lite:var(--surface);
+  --shadow:none;
+  --r:6px; --maxw:960px;
 }
 *{box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
-body{margin:0;background:var(--paper);color:var(--text);
-  font-family:"Inter",system-ui,sans-serif;
-  font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:"Inter",sans-serif;
-  margin:0;line-height:1.18;letter-spacing:-.02em}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;color:var(--ink);
+  margin:0;line-height:1.2;letter-spacing:-.01em}
+b,strong{font-weight:600}
 p{margin:0 0 8px}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
-/* ── HEADER ── */
-.masthead{background:var(--ink);color:#fff;padding:11px 0;flex-shrink:0}
-.masthead::after{display:none}
+/* ── Cabecera ── */
+.masthead{background:#17191B;padding:10px 0;flex-shrink:0}
 .brandbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand-logo{display:flex;align-items:center;gap:10px}
-.brand-icon{width:36px;height:36px;border-radius:7px;flex:none;
-  background:var(--cyan);display:flex;align-items:center;justify-content:center}
-.brand-icon svg{width:20px;height:20px}
-.brand-name{font-family:"Inter",sans-serif;font-size:17px;font-weight:700;
-  color:#fff;letter-spacing:-.02em}
-.brand-sub{font-size:10px;color:#777E99;margin-top:1px}
-.lbl-right{font-size:11px;color:#6B7280}
-.title-block,.eyebrow,.masthead h1,.masthead .sub,.meta-strip,.chip{display:none}
+.brand-logo{display:flex;align-items:center;gap:12px}
+.brand-name{font-family:var(--f-display);font-size:20px;font-weight:700;color:#fff;line-height:1.15}
+.brand-sub{font-size:13px;color:#A9B1AE;margin-top:1px}
+.lbl-right{font-size:13px;color:#A9B1AE}
 
-/* sin mod-bar */
-.mod-bar,.mod-grid,.mod-card,.mod-kicker{display:none}
-
-/* ── TAB BAR ── */
-.tabbar{display:flex;overflow-x:auto;scrollbar-width:none;flex-shrink:0;
-  background:var(--paper);border-bottom:1px solid var(--border)}
+/* ── Pestañas (alineadas con el contenido) ── */
+.tabbar{display:flex;overflow-x:auto;scrollbar-width:none;flex-shrink:0;background:var(--paper);
+  border-bottom:1px solid var(--border);padding-inline:max(12px,calc((100% - var(--maxw))/2 + 12px))}
 .tabbar::-webkit-scrollbar{display:none}
-.tab-btn{padding:.55rem .9rem;white-space:nowrap;font-size:.8rem;font-weight:500;
-  border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;
-  background:transparent;color:var(--text-dim);
-  transition:color .15s,border-color .15s;font-family:"Inter",sans-serif}
-.tab-btn:hover{color:var(--text)}
-.tab-btn.active{color:var(--cyan);font-weight:600;border-bottom-color:var(--cyan)}
+.tab-btn{padding:.7rem .75rem .6rem;white-space:nowrap;font-family:var(--f-body);font-size:14.5px;font-weight:500;
+  border:none;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;
+  background:transparent;color:var(--text-soft);transition:color .15s,border-color .15s}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.tab-btn:focus-visible{outline-offset:-2px}
 
-/* ── LAYOUT ── */
+/* ── Layout ── */
 main{padding:0}
-section{display:none;padding:18px 0 12px}
+section{display:none;padding:20px 0 8px}
 section.tab-active{display:block}
-/* font bloqueo en adelante */
-:is(#bloqueo,#plataforma,#addiuva,#robo,#plantilla,#documentos){font-size:13px}
+:is(#bloqueo,#plataforma,#addiuva,#robo,#plantilla,#documentos){font-size:14px}
 :is(#bloqueo,#plataforma,#addiuva,#robo,#plantilla,#documentos)
-  :is(p,.st-body,.st-title,ul.lst li,.esc h4,.lead,.nota,table,details.acc summary,.fase-big .fb .fdesc){font-size:13px}
+  :is(p,.st-body,.st-title,ul.lst li,.lead,.nota,table,details.acc summary,.fase-big .fb .fdesc){font-size:14px}
 
-/* Section head */
-.sec-head{display:flex;align-items:baseline;gap:10px;padding:0 0 12px;
-  margin-bottom:20px;border-bottom:1px solid var(--border)}
-.sec-num{font-size:10px;color:var(--text-dim);font-weight:600;letter-spacing:.06em;flex:none}
-.sec-head h2{font-size:clamp(17px,2.2vw,22px);font-weight:700}
-.sec-head .shn{margin-left:auto;font-size:11px;color:var(--text-dim);text-align:right;max-width:28ch}
-.lead{font-size:13px;color:var(--text-soft);max-width:72ch;margin-bottom:12px}
+/* Encabezado de sección */
+.sec-head{display:flex;align-items:baseline;gap:12px;padding:0 0 10px;margin-bottom:18px;border-bottom:1px solid var(--border)}
+.sec-num{display:none}
+.sec-head h2{font-size:28px;font-weight:700;letter-spacing:-.015em}
+.sec-head .shn{margin-left:auto;font-size:13.5px;color:var(--text-dim);text-align:right;max-width:32ch;line-height:1.35}
+.lead{font-size:15px;color:var(--text-soft);max-width:72ch;margin-bottom:12px}
 
-/* Doc cards */
-.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0}
+/* Documentos */
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:8px 0}
 .doc-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);
-  padding:14px;display:flex;flex-direction:column;gap:10px}
+  padding:16px;display:flex;flex-direction:column;gap:12px}
 .doc-card-head{display:flex;align-items:flex-start;gap:10px}
-.doc-card-ico{width:28px;height:28px;background:var(--red-lite);border-radius:6px;flex:none;
+.doc-card-ico{width:28px;height:28px;background:var(--surface);border-radius:var(--r);flex:none;
   display:flex;align-items:center;justify-content:center}
-.doc-card-ico svg{width:13px;height:13px;fill:none;stroke:var(--red-d);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.doc-card-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.4}
+.doc-card-ico svg{width:13px;height:13px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.doc-card-name{font-family:var(--f-display);font-size:17px;font-weight:700;color:var(--ink);line-height:1.3}
 .doc-card-actions{display:flex;gap:6px}
 
-/* ── SPEECH ── */
-.speech-block{background:var(--surface);border-radius:var(--r);overflow:hidden;border:1px solid var(--border)}
-.speech-header{background:transparent;padding:9px 14px;
-  display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
-.sh-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);flex:none}
-.sh-label{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
-  color:var(--text-dim);font-family:"Inter",sans-serif}
-.speech-body{padding:13px 14px}
-.speech-line{color:var(--text);font-size:14px;line-height:1.65;margin-bottom:8px}
+/* Guion del agente */
+.speech-block{background:var(--paper);border-radius:var(--r);overflow:hidden;border:1px solid var(--border)}
+.speech-header{padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.sh-dot{display:none}
+.sh-label{font-size:13px;font-weight:600;color:var(--text-soft)}
+.speech-body{padding:14px 16px}
+.speech-line{font-family:var(--f-display);color:var(--text);font-size:17px;line-height:1.55;margin-bottom:8px}
 .speech-line:last-child{margin-bottom:0}
-.speech-line .hl{color:var(--cyan);font-weight:600}
+.speech-line .hl{color:var(--ink);font-weight:600}
 .speech-line em{color:var(--text-soft);font-style:italic}
 .speech-divider{border:none;border-top:1px solid var(--border);margin:11px 0}
 
-/* ── MAPA CONCEPTUAL ── */
+/* Mapa y flujo */
 .cmap{margin:12px 0}
-.cmap-title{font-size:10px;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--text-dim);margin-bottom:8px;display:block}
-
-/* Flowchart */
+.cmap-title{font-size:13px;font-weight:600;color:var(--text-soft);margin-bottom:8px;display:block}
 .flow{display:flex;flex-direction:column;align-items:center;gap:0}
-.flow-row{display:flex;align-items:center;gap:0;justify-content:center;width:100%}
-.fnode{border-radius:6px;padding:8px 13px;font-size:12.5px;font-weight:500;
-  text-align:center;position:relative;min-width:130px;max-width:220px;
-  line-height:1.35;border:1px solid var(--border)}
-.fnode.start{background:var(--surface);color:var(--text-soft);border-color:var(--border-s);border-radius:50px}
-.fnode.decision{background:var(--cyan-lite);color:var(--cyan);border:1.5px solid var(--cyan);border-radius:6px}
-.fnode.action-g{background:var(--green-lite);color:var(--green-d);border-color:#A7F3D0}
-.fnode.action-r{background:var(--red-lite);color:var(--red-d);border-color:#FECACA}
-.fnode.action-b{background:var(--cyan-lite);color:var(--cyan);border-color:#BAE6FD}
-.fnode.action-a{background:var(--amber-lite);color:var(--amber-d);border-color:#FDE68A}
-.fnode.action-v{background:var(--vio-lite);color:var(--vio);border-color:#DDD6FE}
-.fnode.end{background:var(--surface);color:var(--text-soft);border-color:var(--border-s);border-radius:50px;font-size:12px}
+.flow-row{display:flex;align-items:center;justify-content:center;width:100%}
+.fnode{border-radius:var(--r);padding:8px 13px;font-size:14px;font-weight:500;text-align:center;
+  position:relative;min-width:130px;max-width:220px;line-height:1.35;border:1px solid var(--border);
+  background:var(--paper);color:var(--text)}
+.fnode.start,.fnode.end{background:var(--surface);color:var(--text-soft);border-radius:999px}
+.fnode.decision{background:var(--paper);color:var(--ink);border-color:var(--ink);font-weight:600}
+.fnode.action-b,.fnode.action-v{background:var(--surface);color:var(--ink)}
+.fnode.action-g{background:var(--green-lite);color:var(--green-d);border-color:var(--green-line)}
+.fnode.action-r{background:var(--red-lite);color:var(--red-d);border-color:var(--red-line)}
+.fnode.action-a{background:var(--amber-lite);color:var(--amber-d);border-color:var(--amber-line)}
 .farrow{display:flex;flex-direction:column;align-items:center;padding:1px 0}
 .farrow .line{width:1px;height:16px;background:var(--border-s)}
-.farrow .tip{width:0;height:0;border-left:4px solid transparent;
-  border-right:4px solid transparent;border-top:6px solid var(--border-s)}
-.farrow .lbl{font-size:9px;color:var(--text-dim);letter-spacing:.04em;
-  text-transform:uppercase;background:var(--paper);padding:1px 5px;margin-bottom:2px}
-.fside{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;justify-content:center;
-  width:100%;margin-top:0}
-.fside-col{display:flex;flex-direction:column;align-items:center;gap:0;flex:1;min-width:150px;max-width:230px}
-.fside-lbl{font-size:10px;color:var(--text-dim);letter-spacing:.06em;
-  text-transform:uppercase;margin-bottom:6px;text-align:center;font-weight:600}
+.farrow .tip{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--border-s)}
+.farrow .lbl{font-size:12px;color:var(--text-dim);background:var(--paper);padding:1px 5px;margin-bottom:2px}
+.fside{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;justify-content:center;width:100%}
+.fside-col{display:flex;flex-direction:column;align-items:center;flex:1;min-width:150px;max-width:230px}
+.fside-lbl{font-size:13px;font-weight:600;color:var(--text-dim);margin-bottom:6px;text-align:center}
 .fside-lbl.yes{color:var(--green-d)} .fside-lbl.no{color:var(--red-d)}
-.harrow{width:26px;height:1px;background:var(--border-s);position:relative}
-.harrow::after{content:"";position:absolute;right:-1px;top:-3px;
-  width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:6px solid var(--border-s)}
 
-/* Grid de escenarios — neutral */
-.esc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
-.esc{border-radius:var(--r);border:1px solid var(--border);padding:13px 15px;background:var(--paper)}
-.esc.c-cyan,.esc.c-red,.esc.c-amber,.esc.c-vio{background:var(--paper);border-color:var(--border)}
-.esc-label{font-size:10px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;
-  margin-bottom:8px;display:block;color:var(--text-dim)}
-.esc h4{font-size:13px;font-weight:700;margin:0 0 6px}
+/* Tarjetas de escenario */
+.esc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0}
+.esc{border-radius:var(--r);border:1px solid var(--border);padding:14px 16px;background:var(--paper)}
+.esc-label{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;display:block;line-height:1.35}
+.esc h4{font-family:var(--f-display);font-size:16px;margin:0 0 6px}
 
-/* Steps */
-.steps{display:flex;flex-direction:column;gap:0;counter-reset:st;margin:8px 0 0}
-.st{display:flex;gap:0;position:relative}
-.st::before{content:"";position:absolute;left:10px;top:22px;bottom:-1px;
-  width:1px;background:var(--border);z-index:0}
+/* Pasos */
+.steps{display:flex;flex-direction:column;counter-reset:st;margin:8px 0 0}
+.st{display:flex;position:relative}
+.st::before{content:"";position:absolute;left:10px;top:22px;bottom:-1px;width:1px;background:var(--border)}
 .st:last-child::before{display:none}
 .st-n{width:22px;flex:none;z-index:1}
-.st-n::before{counter-increment:st;content:counter(st);width:20px;height:20px;
-  border-radius:50%;background:var(--surface);border:1px solid var(--border-s);
-  color:var(--text-dim);display:flex;align-items:center;
-  justify-content:center;font-size:9.5px;font-weight:700}
-.st-body{flex:1;padding:1px 0 13px 10px;font-size:13px;line-height:1.55;color:var(--text-soft)}
+.st-n::before{counter-increment:st;content:counter(st);width:21px;height:21px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--border-s);color:var(--ink);display:flex;align-items:center;
+  justify-content:center;font-size:12px;font-weight:600}
+.st-body{flex:1;padding:1px 0 12px 10px;font-size:14px;line-height:1.5;color:var(--text-soft)}
 .st-body b{color:var(--text)}
-.st-title{font-weight:700;color:var(--text);display:block;margin-bottom:2px;font-size:13px}
+.st-title{font-weight:600;color:var(--text);display:block;margin-bottom:2px;font-size:14px}
 
-/* Sub-pestañas dentro de una sección */
+/* Sub-pestañas (Protocolo robo) */
 .subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
-.subtab-btn{font-family:"Inter",sans-serif;font-size:12.5px;font-weight:500;padding:5px 12px;
-  border-radius:999px;border:1px solid var(--border);background:var(--paper);
-  color:var(--text-soft);cursor:pointer;transition:color .15s,border-color .15s,background .15s}
-.subtab-btn:hover{border-color:var(--border-s);color:var(--text)}
-.subtab-btn.active{background:var(--cyan-lite);border-color:var(--cyan);color:var(--cyan);font-weight:600}
+.subtab-btn{font-family:var(--f-body);font-size:14px;font-weight:500;padding:6px 12px;border-radius:var(--r);
+  border:1px solid var(--border);background:var(--paper);color:var(--text-soft);cursor:pointer;
+  transition:color .15s,border-color .15s,background .15s}
+.subtab-btn:hover{border-color:var(--border-s);color:var(--ink)}
+.subtab-btn.active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
 .subpanel{display:none}
 .subpanel.active{display:block}
-.subpanel>.fase:first-child{border-top:none;padding-top:0}
 
-/* Bloqueo y Plataforma: cada bloque como tarjeta con encabezado */
-:is(#bloqueo,#plataforma) .fase{border:1px solid var(--border-s);border-radius:var(--r);
-  padding:0;margin:0 0 20px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}
-:is(#bloqueo,#plataforma) .fase-head{background:var(--surface);border-bottom:1px solid var(--border);
-  padding:10px 16px}
-:is(#bloqueo,#plataforma) .fase-num{background:var(--paper);border:1px solid var(--border-s);
-  border-radius:4px;padding:2px 7px}
-:is(#bloqueo,#plataforma) .fase-body{padding:14px 16px}
+/* Bloques (fase): en Bloqueo y Plataforma son tarjetas separadas */
+.fase{border-top:1px solid var(--border);margin-bottom:4px;padding-top:14px}
+.fase-head{display:flex;align-items:center;gap:8px;padding:0 0 10px}
+.fase-num{display:none}
+.fase-head h3{font-family:var(--f-display);font-size:20px;font-weight:700;margin:0}
+.fase-body>:last-child{margin-bottom:0}
+:is(#bloqueo,#plataforma) .fase{border:1px solid var(--border);border-radius:var(--r);padding:0;
+  margin:0 0 20px;overflow:hidden;background:var(--paper)}
+:is(#bloqueo,#plataforma) .fase-head{background:var(--surface);border-bottom:1px solid var(--border);padding:11px 18px}
+:is(#bloqueo,#plataforma) .fase-body{padding:16px 18px}
 :is(#bloqueo,#plataforma) .fase-body .esc-grid:first-child{margin-top:0}
 :is(#bloqueo,#plataforma) .fase-body .esc-grid:last-child{margin-bottom:0}
 :is(#bloqueo,#plataforma)>.nota{margin:0 0 20px}
-/* Acentos de color por bloque */
-.ac-cyan{--ac:var(--cyan);--ac-lite:var(--cyan-lite)}
-.ac-amber{--ac:var(--amber);--ac-lite:var(--amber-lite)}
-.ac-green{--ac:var(--green);--ac-lite:var(--green-lite)}
-.ac-vio{--ac:var(--vio);--ac-lite:var(--vio-lite)}
-:is(#bloqueo,#plataforma) .fase[class*="ac-"]{border-left:5px solid var(--ac)}
-:is(#bloqueo,#plataforma) .fase[class*="ac-"] .fase-head{background:var(--ac-lite);
-  border-bottom-color:color-mix(in srgb,var(--ac) 25%,transparent)}
-:is(#bloqueo,#plataforma) .fase[class*="ac-"] .fase-num{background:var(--ac);border-color:var(--ac);color:#fff}
-:is(#bloqueo,#plataforma) .fase[class*="ac-"] .fase-head h3{color:var(--ac)}
 
-/* Notas */
-.nota{border-radius:0;padding:7px 12px;margin:8px 0;border-left:3px solid;background:transparent}
-.nota .nt{font-size:11px;font-weight:700;display:block;margin-bottom:3px;
-  font-family:"Inter",sans-serif;letter-spacing:0;text-transform:none}
-.nota.warn{border-color:var(--amber)}.nota.warn .nt{color:var(--amber)}
-.nota.stop{background:var(--red-lite);border-color:var(--red)}.nota.stop .nt{color:var(--red-d)}
-.nota.go{border-color:var(--green)}.nota.go .nt{color:var(--green-d)}
-.nota.info{border-color:var(--cyan)}.nota.info .nt{color:var(--cyan)}
+/* Avisos */
+.nota{border-radius:var(--r);padding:10px 14px;margin:8px 0;border:1px solid var(--border);background:var(--paper)}
+.nota .nt{font-size:14px;font-weight:600;display:block;margin-bottom:2px;color:var(--ink)}
+.nota.stop{background:var(--red-lite);border-color:var(--red-line)}.nota.stop .nt{color:var(--red-d)}
+.nota.warn{background:var(--amber-lite);border-color:var(--amber-line)}.nota.warn .nt{color:var(--amber-d)}
+.nota.go{background:var(--green-lite);border-color:var(--green-line)}.nota.go .nt{color:var(--green-d)}
+.nota.info{background:var(--paper)}
 
-/* Tags */
-.tag{display:inline-flex;align-items:center;font-size:10px;letter-spacing:.04em;
-  text-transform:uppercase;font-weight:600;padding:2px 6px;border-radius:4px;
-  white-space:nowrap;vertical-align:middle}
-.tag.stop{background:var(--red-lite);color:var(--red)}
-.tag.go{background:var(--green-lite);color:var(--green)}
-.tag.neu{background:var(--surface);color:var(--text-dim)}
-
-/* Fase — sin card, solo separador */
-.fase{background:transparent;border:none;border-top:1px solid var(--border);
-  border-radius:0;box-shadow:none;margin-bottom:4px;overflow:visible;padding-top:16px}
-.fase-head{display:flex;align-items:center;gap:8px;padding:0 0 10px;
-  border-bottom:none;background:transparent}
-.fase-num{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--text-dim);background:transparent;border:none;padding:0;flex:none;
-  font-family:"Inter",sans-serif}
-.fase-head h3{font-family:"Inter",sans-serif;
-  font-size:15px;font-weight:700;margin:0;color:var(--text)}
-.fase-body{padding:0}
-.fase-body>:last-child{margin-bottom:0}
+/* Etiquetas */
+.tag{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;padding:1px 6px;border-radius:4px;
+  white-space:nowrap;vertical-align:baseline}
+.tag.stop{background:var(--red-lite);color:var(--red-d)}
+.tag.go{background:var(--green-lite);color:var(--green-d)}
+.tag.neu{background:var(--surface);color:var(--text-soft);font-weight:500}
 
 /* Listas */
-ul.lst{padding-left:16px;margin:5px 0}
-ul.lst li{margin-bottom:4px;font-size:13px;color:var(--text-soft);line-height:1.5}
+ul.lst{padding-left:18px;margin:5px 0}
+ul.lst li{margin-bottom:4px;font-size:14px;color:var(--text-soft);line-height:1.45}
 ul.lst li b{color:var(--text)}
 
 /* Acordeón */
 details.acc{border:1px solid var(--border);border-radius:var(--r);margin-bottom:8px;background:var(--paper)}
-details.acc summary{cursor:pointer;padding:9px 13px;display:flex;align-items:center;
-  gap:8px;font-weight:600;font-size:13px;list-style:none;user-select:none}
+details.acc summary{cursor:pointer;padding:10px 14px;display:flex;align-items:center;gap:8px;
+  font-weight:600;color:var(--ink);list-style:none;user-select:none}
 details.acc summary::-webkit-details-marker{display:none}
 details.acc summary::after{content:"";margin-left:auto;width:14px;height:14px;flex:none;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'><path d='M4 6l5 5 5-5' stroke='%23505570' stroke-width='1.8' fill='none' stroke-linecap='round'/></svg>");
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'><path d='M4 6l5 5 5-5' stroke='%2306525c' stroke-width='1.8' fill='none' stroke-linecap='round'/></svg>");
   background-repeat:no-repeat;background-position:center;transition:transform .2s}
 details.acc[open] summary::after{transform:rotate(180deg)}
-.acc-body{padding:4px 13px 13px}
-.cnt{font-size:9.5px;background:var(--surface);color:var(--text-soft);
-  padding:1px 6px;border-radius:8px;font-weight:600}
+.acc-body{padding:4px 14px 14px}
+.cnt{font-size:12px;background:var(--surface);color:var(--text-soft);padding:1px 6px;border-radius:4px;font-weight:500}
 
 /* Tabla */
 .tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border)}
-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper)}
 thead tr{background:var(--surface)}
-thead th{padding:8px 12px;text-align:left;font-size:10px;letter-spacing:.05em;
-  text-transform:uppercase;font-weight:700;color:var(--text-soft);
-  border-bottom:1px solid var(--border)}
+thead th{padding:8px 12px;text-align:left;font-size:13px;font-weight:600;color:var(--text-soft);border-bottom:1px solid var(--border)}
 tbody tr{border-bottom:1px solid var(--border)}
-tbody tr:hover{background:var(--surface)}
-tbody td{padding:8px 12px;vertical-align:top}
+tbody tr:last-child{border-bottom:none}
+tbody td{padding:9px 12px;vertical-align:top}
 td.k{font-weight:600;color:var(--text)}
+ul.cov{list-style:disc;display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:36px;margin:3px 0 0;padding-left:18px;font-size:13px;font-weight:400;color:var(--text-soft);line-height:1.45}
+ul.cov li{display:list-item;margin-bottom:2px}
+ul.cov li::marker{color:var(--ink)}
+ul.cov b{color:var(--text)}
+#addiuva :is(th,td):not(:first-child){white-space:nowrap;width:1%;padding-left:18px}
 
-/* BRANDS */
-.brand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 0}
-.brand-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px}
-.brand-card .blogo{margin-bottom:8px;line-height:1}
-.brand-card .blogo svg{width:84px;height:48px;border-radius:6px;display:block}
-.brand-card .bname{font-family:"Inter",sans-serif;font-size:14px;
-  font-weight:700;margin:0}
-.brand-card .btag{font-size:9px;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--text-dim);margin-bottom:5px;display:block}
-.brand-card .bdesc{font-size:12.5px;color:var(--text-soft);line-height:1.5;margin:0}
+/* Marcas */
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 12px}
+.brand-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px}
+.brand-card .bname{font-family:var(--f-display);font-size:17px;font-weight:700;color:var(--ink);margin:0}
 
-/* GALERÍA */
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:12px 0}
-.gal-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+/* Galería y carrusel */
+.gal-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:zoom-in}
 .gal-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--surface)}
-.gal-img-ph{width:100%;aspect-ratio:16/10;background:var(--surface);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.gal-img-ph{width:100%;aspect-ratio:16/10;background:var(--surface);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px}
 .gal-img-ph svg{width:22px;height:22px;stroke:var(--text-dim);fill:none;stroke-width:1.5;stroke-linecap:round}
-.gal-img-ph span{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
-.gal-cap{padding:9px 12px;font-size:12px;color:var(--text-soft)}
-.gal-cap b{color:var(--text);display:block;font-size:12.5px;margin-bottom:1px}
-.gal-card{cursor:zoom-in}
-.gal-card:hover .gal-img{opacity:.86;transition:opacity .15s}
-
-/* Carrusel */
+.gal-img-ph span{font-size:12px;color:var(--text-dim)}
+.gal-cap{padding:10px 14px;font-size:14px;color:var(--text-soft)}
+.gal-cap b{color:var(--ink);display:block;font-family:var(--f-display);font-size:17px;font-weight:700;margin-bottom:1px}
+.gal-card:hover .gal-img{opacity:.9;transition:opacity .15s}
 .carousel{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--border);background:var(--paper)}
 .car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
-  overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;outline:none;
-  -webkit-overflow-scrolling:touch}
+  overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;outline:none;-webkit-overflow-scrolling:touch}
 .car-track::-webkit-scrollbar{display:none}
-.car-track:focus-visible{box-shadow:inset 0 0 0 2px var(--cyan)}
+.car-track:focus-visible{box-shadow:inset 0 0 0 2px var(--ink)}
 .car-track.dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
 .car-track .gal-card{min-width:100%;flex:none;border-radius:0;border:none;cursor:inherit;
   scroll-snap-align:center;scroll-snap-stop:always}
 .car-track .gal-card .gal-img{aspect-ratio:unset;height:300px;object-fit:contain;background:var(--surface);
   cursor:zoom-in;-webkit-user-drag:none;user-select:none}
 .car-track.dragging .gal-card .gal-img{cursor:grabbing}
-.car-track .gal-card .gal-img-ph{aspect-ratio:unset;height:300px;cursor:zoom-in}
-.car-btn{position:absolute;top:150px;transform:translateY(-50%);
-  background:rgba(255,255,255,.9);border:1px solid var(--border);border-radius:50%;
-  width:32px;height:32px;font-size:17px;cursor:pointer;display:flex;align-items:center;
-  justify-content:center;z-index:4;transition:.15s;line-height:1;color:var(--text-soft)}
-.car-btn:hover{background:var(--cyan);color:#fff;border-color:var(--cyan)}
-.car-prev{left:8px}.car-next{right:8px}
+.car-track .gal-card .gal-img-ph{aspect-ratio:unset;height:300px}
+.car-btn{position:absolute;top:150px;transform:translateY(-50%);background:var(--paper);
+  border:1px solid var(--border);border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;z-index:4;transition:.15s;line-height:1;color:var(--ink)}
+.car-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.car-btn:active{transform:translateY(-50%) scale(.95)}
+.car-prev{left:10px}.car-next{right:10px}
 .car-thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;scrollbar-width:thin;
   border-top:1px solid var(--border);background:var(--surface);scroll-behavior:smooth}
-.car-thumb{flex:none;width:76px;height:50px;border:2px solid transparent;border-radius:6px;padding:0;
-  overflow:hidden;background:var(--paper);cursor:pointer;opacity:.5;position:relative;
-  transition:opacity .2s,border-color .2s,transform .2s}
+.car-thumb{flex:none;width:76px;height:50px;border:2px solid transparent;border-radius:4px;padding:0;
+  overflow:hidden;background:var(--paper);cursor:pointer;opacity:.55;position:relative;transition:opacity .2s,border-color .2s}
 .car-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
-.car-thumb span{position:absolute;left:3px;top:3px;font:700 9px/1.3 "Inter",sans-serif;color:#fff;
-  background:rgba(0,0,0,.6);border-radius:3px;padding:0 4px}
-.car-thumb:hover{opacity:.85}
-.car-thumb.active{opacity:1;border-color:var(--cyan);transform:translateY(-1px)}
-.car-counter{position:absolute;top:10px;right:12px;z-index:4;font-size:10px;font-weight:600;
-  letter-spacing:.06em;color:var(--text-soft);background:rgba(255,255,255,.9);
-  border:1px solid var(--border);border-radius:999px;padding:2px 8px}
-.car-hint{font-size:11px;color:var(--text-dim);margin:6px 0 0}
+.car-thumb span{position:absolute;left:3px;top:3px;font:600 11px/1.3 var(--f-body);color:#fff;
+  background:rgba(6,82,92,.85);border-radius:3px;padding:0 4px}
+.car-thumb:hover{opacity:.9}
+.car-thumb.active{opacity:1;border-color:var(--ink)}
+.car-counter{position:absolute;top:10px;right:12px;z-index:4;font-size:12.5px;font-weight:600;color:var(--ink);
+  background:var(--paper);border:1px solid var(--border);border-radius:4px;padding:2px 8px}
+.car-hint{font-size:13px;color:var(--text-dim);margin:8px 0 0}
 
-/* Lightbox */
-.lb{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.92);
-  display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;
-  cursor:zoom-out;padding:20px}
+/* Vista ampliada */
+.lb{position:fixed;inset:0;z-index:300;background:rgba(10,24,26,.94);display:none;align-items:center;
+  justify-content:center;flex-direction:column;gap:12px;cursor:zoom-out;padding:20px}
 .lb.open{display:flex}
 .lb-inner{position:relative;max-width:92vw;max-height:82vh}
-.lb img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:6px;
-  box-shadow:0 12px 60px rgba(0,0,0,.7);display:block}
-.lb-close{position:fixed;top:14px;right:18px;background:rgba(255,255,255,.1);
-  border:1px solid rgba(255,255,255,.18);color:#fff;width:34px;height:34px;
-  border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;
-  justify-content:center;line-height:1;transition:.15s;z-index:301}
-.lb-close:hover{background:rgba(255,255,255,.2)}
-.lb-cap{font-size:11px;letter-spacing:.06em;text-transform:uppercase;
-  color:#8A96BC;text-align:center;max-width:60ch}
-.lb img{transition:opacity .18s}
+.lb img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:4px;display:block;transition:opacity .18s}
 .lb img.fading{opacity:0}
-.lb-nav{position:fixed;top:50%;transform:translateY(-50%);display:none;z-index:301;
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;
-  width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer;
-  align-items:center;justify-content:center;transition:.15s}
-.lb-nav:hover{background:rgba(255,255,255,.22)}
+.lb-close,.lb-nav{position:fixed;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;
+  border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;transition:.15s;z-index:301}
+.lb-close{top:14px;right:18px;width:36px;height:36px;font-size:17px}
+.lb-nav{top:50%;transform:translateY(-50%);width:44px;height:44px;font-size:24px;display:none}
+.lb-close:hover,.lb-nav:hover{background:rgba(255,255,255,.22)}
 .lb-prev{left:18px}.lb-next{right:18px}
 .lb.has-nav .lb-nav{display:flex}
+.lb-cap{font-size:14px;color:#c9d6d3;text-align:center;max-width:70ch}
 
-/* FASES ROBO con número */
-.fase-big{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);
-  box-shadow:none;margin-bottom:10px;overflow:hidden;
-  display:grid;grid-template-columns:46px 1fr}
-.fase-big .fn{background:var(--surface);display:flex;align-items:center;justify-content:center;
-  border-right:1px solid var(--border)}
-.fase-big .fn span{font-family:"Inter",sans-serif;font-size:20px;
-  font-weight:800;color:var(--text-dim);writing-mode:vertical-rl;
-  text-orientation:mixed;transform:rotate(180deg);letter-spacing:.04em}
-.fase-big .fb{padding:11px 14px}
-.fase-big .fb h3{font-size:14px;font-weight:700;margin-bottom:8px;
+/* Fases de robo */
+.fase-big{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.fase-big .fn{display:none}
+.fase-big .fb{padding:14px 18px}
+.fase-big .fb h3{font-family:var(--f-display);font-size:20px;font-weight:700;margin-bottom:8px;
   display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.fase-big .fb .fdesc{font-size:13px;color:var(--text-soft);margin-bottom:8px}
-@media(max-width:500px){.fase-big{grid-template-columns:1fr}.fase-big .fn{display:none}}
+.fase-big .fb .fdesc{color:var(--text-soft);margin-bottom:8px}
 
-/* PDF Viewer */
-.pdf-viewer{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);
-  background:var(--paper);margin:14px 0}
-.pdf-bar{background:var(--surface);padding:9px 12px;display:flex;align-items:center;
-  gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
-.pdf-title{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-dim);flex:1}
+/* Botones de documentos */
+.pdf-viewer{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);background:var(--paper);margin:14px 0}
+.pdf-bar{background:var(--surface);padding:9px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+.pdf-title{font-size:13px;color:var(--text-dim);flex:1}
 .pdf-actions{display:flex;gap:6px}
-.pbtn{font-size:10px;letter-spacing:.04em;text-transform:uppercase;
-  padding:4px 9px;border-radius:5px;border:1px solid var(--border-s);
-  color:var(--text-soft);background:transparent;cursor:pointer;
-  transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
-.pbtn:hover{border-color:var(--cyan);color:var(--cyan)}
-.pbtn svg{width:11px;height:11px;flex:none;fill:none;stroke:currentColor;
-  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pbtn.primary{background:var(--cyan);border-color:var(--cyan);color:#fff}
-.pbtn.primary:hover{opacity:.88}
+.pbtn{font-family:var(--f-body);font-size:13.5px;font-weight:500;padding:6px 11px;border-radius:var(--r);
+  border:1px solid var(--border-s);color:var(--ink);background:var(--paper);cursor:pointer;
+  transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.pbtn:hover{border-color:var(--ink)}
+.pbtn:active{transform:translateY(1px)}
+.pbtn svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pbtn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.pbtn.primary:hover{background:var(--ink-2);border-color:var(--ink-2)}
 .pdf-sm{width:100%;height:460px;border:none;display:block;background:#525659}
 .pdf-lg{width:100%;height:740px;border:none;display:block;background:#525659}
 
-/* Footer */
-footer{background:var(--ink);color:#505A78;padding:18px 0;margin-top:48px;font-size:12px}
-footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-footer .fl{font-size:9px;letter-spacing:.10em;text-transform:uppercase}
-footer a{color:#7B88B0;text-decoration:none}
-footer a:hover{color:var(--cyan)}
-
-/* ── App shell ── */
+/* App */
 .app-shell{display:flex;flex-direction:column;height:100vh}
-.tab-panel{flex:1;overflow-y:auto;background:var(--paper);min-height:0}
+.tab-panel{flex:1;overflow-y:auto;background:var(--bg);min-height:0}
 
 @media print{.tabbar,footer,.pdf-bar,.pdf-sm,.pdf-lg{display:none!important}
   .acc-body{display:block!important}section,.subpanel{display:block!important}.subtabs{display:none!important}}
@@ -438,7 +358,6 @@ footer a:hover{color:var(--cyan)}
 <!-- ══ 01 · SALUDO + SOA ══ -->
 <section id="saludo">
   <div class="sec-head">
-    <span class="sec-num">01</span>
     <h2>Saludo y Registro SOA</h2>
     <span class="shn">Apertura de llamada + creacion de asistencia.</span>
   </div>
@@ -449,7 +368,6 @@ footer a:hover{color:var(--cyan)}
     <div>
       <div class="speech-block">
         <div class="speech-header">
-          <div class="sh-dot"></div>
           <span class="sh-label">Script de apertura &mdash; obligatorio</span>
         </div>
         <div class="speech-body" style="padding:14px 18px">
@@ -469,10 +387,10 @@ footer a:hover{color:var(--cyan)}
         <span class="nt">Afiliado no valida en SOA (chasis / placa / c&eacute;dula)</span>
         Se carga <b>manual</b>. <b>No</b> cargarlo como <b>Volkswagen</b> ni en otra cuenta de un piloto diferente. En ambos casos se <b>escala a filial</b>:
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
-          <div style="border-left:2px solid var(--red);padding:2px 0 2px 8px;font-size:12.5px;line-height:1.45">
+          <div style="background:var(--paper);border:1px solid var(--red-line);border-radius:4px;padding:6px 9px;font-size:13px;line-height:1.45">
             <b>No valida en plataforma</b><br>Escalar para saber <b>si avanzamos</b>.
           </div>
-          <div style="border-left:2px solid var(--green);padding:2px 0 2px 8px;font-size:12.5px;line-height:1.45">
+          <div style="background:var(--paper);border:1px solid var(--green-line);border-radius:4px;padding:6px 9px;font-size:13px;line-height:1.45">
             <b>S&iacute; valida en plataforma</b><br>Validaci&oacute;n confirmada: <b>se avanza</b> y se informa a filial.
           </div>
         </div>
@@ -481,7 +399,7 @@ footer a:hover{color:var(--cyan)}
 
     <!-- SOA -->
     <div style="display:flex;flex-direction:column;gap:7px">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);margin-bottom:2px">Registro SOA — Validar por chasis / placa / cédula</div>
+      <div style="font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--text-dim);margin-bottom:2px">Registro SOA — Validar por chasis / placa / cédula</div>
       <div class="nota stop" style="margin:0;font-size:13px">
         <span class="nt">Tipo de asistencia</span>
         Seleccionar <b>Bloqueo / Desbloqueo</b>. <b>NO</b> "Referencia".
@@ -491,9 +409,9 @@ footer a:hover{color:var(--cyan)}
         Al finalizar el procedimiento de bloqueo, asignar <b>Proveedor bloqueo - desbloqueo</b> en SOA.
       </div>
       <div style="margin-top:2px">
-        <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px">Pantalla SOA &mdash; servicio <b style="color:var(--text-soft)">Bloqueo y desbloqueo</b> (click para ampliar)</div>
+        <div style="font-size:13px;color:var(--text-dim);margin-bottom:4px">Pantalla SOA &mdash; servicio <b style="color:var(--text-soft)">Bloqueo y desbloqueo</b> (click para ampliar)</div>
         <div class="gal-card" onclick="openLb('img/cap-soa.png','Pantalla SOA — validacion y creacion de asistencia')" style="border-radius:var(--r);overflow:hidden">
-          <img class="gal-img" src="img/cap-soa.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Pantalla SOA" style="aspect-ratio:unset;height:190px;object-fit:contain;background:#F0F2F7">
+          <img class="gal-img" src="img/cap-soa.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Pantalla SOA" style="aspect-ratio:unset;height:190px;object-fit:contain;background:var(--surface)">
           <div class="gal-img-ph" style="display:none"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>cap-soa.png</span></div>
         </div>
       </div>
@@ -505,7 +423,6 @@ footer a:hover{color:var(--cyan)}
 <!-- ══ 03 · BLOQUEO Y DESBLOQUEO ══ -->
 <section id="bloqueo">
   <div class="sec-head">
-    <span class="sec-num">03</span>
     <h2>Protocolo de bloqueo y desbloqueo</h2>
     <span class="shn">Verificacion obligatoria antes de ejecutar.</span>
   </div>
@@ -517,9 +434,8 @@ footer a:hover{color:var(--cyan)}
   </div>
 
   <!-- MAPA BLOQUEO -->
-  <div class="fase ac-cyan" data-unit>
+  <div class="fase" data-unit>
     <div class="fase-head">
-      <span class="fase-num">BLOQUEO</span>
       <h3>Fase A &mdash; Validacion del cliente</h3>
     </div>
     <div class="fase-body">
@@ -540,7 +456,7 @@ footer a:hover{color:var(--cyan)}
         <div class="esc c-cyan">
           <span class="esc-label">Paso 3 &mdash; Registrar motivo</span>
           Solicitar al cliente la razon del bloqueo: robo, zona peligrosa, precaucion, etc.
-          <div style="border-left:2px solid var(--green);padding:2px 0 2px 8px;margin-top:8px;font-size:12.5px;line-height:1.45">
+          <div style="background:var(--green-lite);border-radius:4px;padding:7px 10px;margin-top:8px;font-size:13px;line-height:1.45">
             <b>Bloqueo de prueba: se avanza.</b> Informar que si se piden bloqueos <b>recurrentes</b> pueden presentarse problemas en el vehiculo.
           </div>
         </div>
@@ -555,9 +471,8 @@ footer a:hover{color:var(--cyan)}
     <b>NO ejecutar el bloqueo directamente.</b> Escalar de inmediato para que Operaciones confirme si amerita o no la ejecución.
   </div>
   <!-- ESCENARIOS BLOQUEO -->
-  <div class="fase ac-amber" data-unit>
+  <div class="fase" data-unit>
     <div class="fase-head">
-      <span class="fase-num">BLOQUEO</span>
       <h3>Fase B &mdash; Evaluacion tecnica (3 escenarios)</h3>
     </div>
     <div class="fase-body">
@@ -567,15 +482,15 @@ footer a:hover{color:var(--cyan)}
           <span class="esc-label">Escenario 1 &mdash; Vehiculo con senal (seguridad / robo)</span>
           <p style="font-size:12px;color:var(--text-dim);margin:0 0 8px">Verificar velocidad en GPS antes de actuar:</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-            <div style="border-left:2px solid var(--green);padding:6px 10px">
-              <div style="font-size:10px;font-weight:700;color:var(--green-d);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px">Parado +10 min</div>
+            <div style="background:var(--green-lite);border-radius:4px;padding:8px 10px">
+              <div style="font-family:var(--f-head);font-size:12.5px;font-weight:700;color:var(--green-d);margin-bottom:5px">Parado +10 min</div>
               <ul class="lst" style="margin:0;padding-left:14px">
                 <li>Enviar comando de bloqueo</li>
                 <li>Solicitar <b>palabra clave</b> para futuro desbloqueo</li>
               </ul>
             </div>
-            <div style="border-left:2px solid var(--red);padding:6px 10px">
-              <div style="font-size:10px;font-weight:700;color:var(--red-d);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px">En movimiento</div>
+            <div style="background:var(--red-lite);border-radius:4px;padding:8px 10px">
+              <div style="font-family:var(--f-head);font-size:12.5px;font-weight:700;color:var(--red-d);margin-bottom:5px">En movimiento</div>
               <ul class="lst" style="margin:0;padding-left:14px">
                 <li>NO bloquear. Monitorear trayecto.</li>
                 <li>Llamar al 911 con coordenadas en tiempo real</li>
@@ -620,9 +535,8 @@ footer a:hover{color:var(--cyan)}
   </div>
 
   <!-- MAPA DESBLOQUEO -->
-  <div class="fase ac-green" data-unit>
+  <div class="fase" data-unit>
     <div class="fase-head">
-      <span class="fase-num">DESBLOQUEO</span>
       <h3>Protocolo de desbloqueo &mdash; segun origen del bloqueo</h3>
     </div>
     <div class="fase-body">
@@ -657,9 +571,8 @@ footer a:hover{color:var(--cyan)}
   </div>
 
   <!-- CREDENCIALES FINANCIERAS -->
-  <div class="fase ac-vio" data-unit>
+  <div class="fase" data-unit>
     <div class="fase-head">
-      <span class="fase-num">CORREO</span>
       <h3>Credenciales &mdash; Solicitudes de bloqueo de financieras</h3>
     </div>
     <div class="fase-body">
@@ -668,12 +581,12 @@ footer a:hover{color:var(--cyan)}
         <div class="esc c-vio">
           <span class="esc-label">Credenciales de acceso</span>
           <div style="margin:8px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);min-width:90px">Correo</span>
-            <code style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--text)">recuperaciones@carconnect.com.ec</code>
+            <span style="font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--text-dim);min-width:90px">Correo</span>
+            <code style="font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--text)">recuperaciones@carconnect.com.ec</code>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);min-width:90px">Contraseña</span>
-            <code style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--text)">Addiuva2026</code>
+            <span style="font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--text-dim);min-width:90px">Contraseña</span>
+            <code style="font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--text)">Addiuva2026</code>
           </div>
         </div>
         <div class="esc c-cyan">
@@ -693,15 +606,13 @@ footer a:hover{color:var(--cyan)}
 <!-- ══ 04 · PLATAFORMA ══ -->
 <section id="plataforma">
   <div class="sec-head">
-    <span class="sec-num">04</span>
     <h2>Plataforma Carconnect</h2>
     <span class="shn">Rastreo satelital + uso de sistema.</span>
   </div>
 
   <!-- ACCESO PLATAFORMA GPS -->
-  <div class="fase ac-cyan" data-unit>
+  <div class="fase" data-unit>
     <div class="fase-head">
-      <span class="fase-num">ACCESO</span>
       <h3>Acceso a la plataforma GPS &mdash; Bloqueo remoto</h3>
     </div>
     <div class="fase-body">
@@ -709,19 +620,19 @@ footer a:hover{color:var(--cyan)}
         <div class="esc c-cyan">
           <span class="esc-label">Enlace de acceso</span>
           <a href="https://web.autoconectado.io/select-org" target="_blank"
-             style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan-d);font-weight:600;word-break:break-all">
+             style="font-family:var(--f-mono);font-size:13px;color:var(--cyan-d);font-weight:600;word-break:break-all">
             https://web.autoconectado.io/select-org
           </a>
         </div>
         <div class="esc c-vio">
           <span class="esc-label">Credenciales de acceso GPS</span>
           <div style="margin:6px 0 4px;display:flex;align-items:center;gap:8px">
-            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);min-width:72px">Usuario</span>
-            <code style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--text)">recuperaciones@carconnect.com.ec</code>
+            <span style="font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--text-dim);min-width:72px">Usuario</span>
+            <code style="font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--text)">recuperaciones@carconnect.com.ec</code>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
-            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);min-width:72px">Clave</span>
-            <code style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--text)">Addiuva2026</code>
+            <span style="font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--text-dim);min-width:72px">Clave</span>
+            <code style="font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--text)">Addiuva2026</code>
           </div>
         </div>
       </div>
@@ -729,9 +640,8 @@ footer a:hover{color:var(--cyan)}
   </div>
 
   <!-- HERRAMIENTAS -->
-  <div class="fase ac-vio" data-unit>
+  <div class="fase" data-unit>
     <div class="fase-head">
-      <span class="fase-num">SISTEMA</span>
       <h3>Herramientas y navegacion</h3>
     </div>
     <div class="fase-body">
@@ -746,7 +656,7 @@ footer a:hover{color:var(--cyan)}
         </div>
         <div class="esc c-cyan">
           <span class="esc-label">Linea de consultas</span>
-          <p style="font-size:22px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--cyan-d);margin:4px 0 0">1800 89 89</p>
+          <p style="font-size:22px;font-weight:700;font-family:var(--f-mono);color:var(--cyan-d);margin:4px 0 0">1800 89 89</p>
           <p style="font-size:13px;color:var(--text-soft);margin:4px 0 0">Asistencias, reportes de robo y solicitudes de bloqueo / desbloqueo.</p>
         </div>
       </div>
@@ -773,9 +683,8 @@ footer a:hover{color:var(--cyan)}
   </div>
 
   <!-- GALERIA -->
-  <div class="fase ac-amber" data-unit>
+  <div class="fase" data-unit>
     <div class="fase-head">
-      <span class="fase-num">GALERIA</span>
       <h3>Proceso en plataforma &mdash; capturas de pantalla</h3>
     </div>
     <div class="fase-body">
@@ -841,9 +750,8 @@ footer a:hover{color:var(--cyan)}
   </div>
 
   <!-- MARCAS -->
-  <div class="fase ac-green" data-unit>
+  <div class="fase" data-unit>
     <div class="fase-head">
-      <span class="fase-num">MARCAS</span>
       <h3>Marcas de vehiculos en plataforma</h3>
     </div>
     <div class="fase-body">
@@ -851,106 +759,36 @@ footer a:hover{color:var(--cyan)}
 
         <!-- Volkswagen -->
         <div class="brand-card">
-          <div class="blogo">
-            <svg viewBox="0 0 90 52" xmlns="http://www.w3.org/2000/svg">
-              <rect width="90" height="52" rx="7" fill="#001E50"/>
-              <circle cx="45" cy="26" r="19" fill="none" stroke="#fff" stroke-width="1.6"/>
-              <circle cx="45" cy="26" r="14" fill="#001E50"/>
-              <!-- V -->
-              <path d="M38,15 L45,26 L52,15" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- W -->
-              <path d="M35,26 L39,34 L45,28 L51,34 L55,26" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
           <div class="bname">Volkswagen (VW)</div>
         </div>
 
         <!-- Isuzu -->
         <div class="brand-card">
-          <div class="blogo">
-            <svg viewBox="0 0 90 52" xmlns="http://www.w3.org/2000/svg">
-              <rect width="90" height="52" rx="7" fill="#CC0000"/>
-              <text x="45" y="33" text-anchor="middle" font-family="'Arial Black','Impact',sans-serif" font-weight="900" font-size="17" fill="#fff" letter-spacing="2">ISUZU</text>
-            </svg>
-          </div>
           <div class="bname">Isuzu</div>
         </div>
 
         <!-- Geely -->
         <div class="brand-card">
-          <div class="blogo">
-            <svg viewBox="0 0 90 52" xmlns="http://www.w3.org/2000/svg">
-              <rect width="90" height="52" rx="7" fill="#003087"/>
-              <!-- Outer ring -->
-              <circle cx="45" cy="26" r="18" fill="none" stroke="#C8A84B" stroke-width="2"/>
-              <!-- Inner ring -->
-              <circle cx="45" cy="26" r="12" fill="none" stroke="#C8A84B" stroke-width="1.2"/>
-              <!-- Rays -->
-              <line x1="45" y1="8" x2="45" y2="14" stroke="#C8A84B" stroke-width="1.5"/>
-              <line x1="45" y1="38" x2="45" y2="44" stroke="#C8A84B" stroke-width="1.5"/>
-              <line x1="27" y1="26" x2="33" y2="26" stroke="#C8A84B" stroke-width="1.5"/>
-              <line x1="57" y1="26" x2="63" y2="26" stroke="#C8A84B" stroke-width="1.5"/>
-              <text x="45" y="30" text-anchor="middle" font-family="'Arial Black',sans-serif" font-weight="900" font-size="8" fill="#C8A84B" letter-spacing="1">GEELY</text>
-            </svg>
-          </div>
           <div class="bname">Geely</div>
         </div>
 
         <!-- GAC Motor -->
         <div class="brand-card">
-          <div class="blogo">
-            <svg viewBox="0 0 90 52" xmlns="http://www.w3.org/2000/svg">
-              <rect width="90" height="52" rx="7" fill="#003B7A"/>
-              <!-- G shape arc -->
-              <path d="M36,18 A13,13 0 1,0 36,34 L42,34 L42,28 L38,28" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-              <text x="55" y="33" text-anchor="middle" font-family="'Arial Black',sans-serif" font-weight="900" font-size="11" fill="#fff" letter-spacing="1">AC</text>
-            </svg>
-          </div>
           <div class="bname">GAC Motor</div>
         </div>
 
         <!-- Maxus -->
         <div class="brand-card">
-          <div class="blogo">
-            <svg viewBox="0 0 90 52" xmlns="http://www.w3.org/2000/svg">
-              <rect width="90" height="52" rx="7" fill="#111111"/>
-              <text x="45" y="33" text-anchor="middle" font-family="'Arial Black','Impact',sans-serif" font-weight="900" font-size="16" fill="#E30613" letter-spacing="3">MAXUS</text>
-              <line x1="12" y1="38" x2="78" y2="38" stroke="#E30613" stroke-width="1.2" opacity="0.5"/>
-            </svg>
-          </div>
           <div class="bname">Maxus</div>
         </div>
 
         <!-- Subaru -->
         <div class="brand-card">
-          <div class="blogo">
-            <svg viewBox="0 0 90 52" xmlns="http://www.w3.org/2000/svg">
-              <rect width="90" height="52" rx="7" fill="#003087"/>
-              <!-- Pleiades: 1 big + 5 smaller stars -->
-              <circle cx="34" cy="24" r="6.5" fill="#C8A84B"/>
-              <circle cx="47" cy="18" r="4.5" fill="#C8A84B"/>
-              <circle cx="56" cy="23" r="3.8" fill="#C8A84B"/>
-              <circle cx="52" cy="33" r="3.2" fill="#C8A84B"/>
-              <circle cx="40" cy="34" r="2.8" fill="#C8A84B"/>
-              <circle cx="28" cy="32" r="2.5" fill="#C8A84B"/>
-            </svg>
-          </div>
           <div class="bname">Subaru</div>
         </div>
 
         <!-- Mercedes-Benz -->
         <div class="brand-card">
-          <div class="blogo">
-            <svg viewBox="0 0 90 52" xmlns="http://www.w3.org/2000/svg">
-              <rect width="90" height="52" rx="7" fill="#1A1A1A"/>
-              <circle cx="45" cy="26" r="19" fill="none" stroke="#B0B0B0" stroke-width="1.8"/>
-              <!-- Three-pointed star: top, lower-left, lower-right -->
-              <path d="M45,8 L47,25 L45,26 L43,25 Z" fill="#B0B0B0"/>
-              <path d="M29,36 L43,26 L45,28 L44,30 Z" fill="#B0B0B0"/>
-              <path d="M61,36 L47,26 L45,28 L46,30 Z" fill="#B0B0B0"/>
-              <circle cx="45" cy="26" r="3.5" fill="#B0B0B0"/>
-            </svg>
-          </div>
           <div class="bname">Mercedes-Benz</div>
         </div>
 
@@ -967,20 +805,18 @@ footer a:hover{color:var(--cyan)}
 <!-- ══ 04 · ADDIUVA ══ -->
 <section id="addiuva">
   <div class="sec-head">
-    <span class="sec-num">05</span>
     <h2>Asistencias viales</h2>
     <span class="shn">Servicios, limites y exclusiones.</span>
   </div>
 
   <div class="nota info" data-unit style="margin:0 0 12px">
     <span class="nt">Repaso de coberturas</span>
-    El plan <b>no cubre solo el bloqueo</b>: tambien incluye <b>asistencia vial</b> &mdash; grua, auxilio vial (paso de corriente, neumatico y <b>cerrajeria</b> <span class="tag go">Incluido</span>), envio de gasolina y ambulancia.
+    El plan <b>no cubre solo el bloqueo</b>: tambien incluye <b>asistencia vial</b> &mdash; grúa, auxilio vial (paso de corriente, neumático, envío de gasolina y <b>cerrajería vial</b> <span class="tag go">Incluido</span>) y ambulancia con paramédico en el sitio.
   </div>
 
   <!-- TABLA -->
   <div class="fase" data-unit>
     <div class="fase-head">
-      <span class="fase-num" style="border-color:var(--amber);color:var(--amber-d)">TABLA</span>
       <h3>Servicios, limites y eventos</h3>
     </div>
     <div class="fase-body">
@@ -995,34 +831,41 @@ footer a:hover{color:var(--cyan)}
               <td>$100</td><td>2 por año<br><small style="color:var(--text-soft)">1 por evento</small></td>
             </tr>
             <tr>
-              <td class="k">Auxilio Vial<br><small style="font-weight:400;color:var(--text-soft)">Paso de corriente · Cambio de neumatico · <b style="color:var(--text)">Cerrajeria</b> <span class="tag go">Incluido</span></small></td>
+              <td class="k">Auxilio Vial
+                <ul class="cov">
+                  <li>Paso de corriente</li>
+                  <li>Cambio de neumático</li>
+                  <li>Envío de gasolina <span>(hasta 2 galones; paga el afiliado)</span></li>
+                  <li><b>Cerrajería vial</b> <span>(apertura de puerta)</span> <span class="tag go">Incluido</span></li>
+                </ul></td>
               <td>$50</td><td>3 por año<br><small style="color:var(--text-soft)">1 por evento</small></td>
             </tr>
             <tr>
-              <td class="k">Envio de Gasolina<br><small style="font-weight:400;color:var(--text-soft)">Hasta 2 galones. Costo asumido por el suscrito.</small></td>
-              <td>N/A</td><td>2 por año</td>
-            </tr>
-            <tr>
-              <td class="k">Asistencia en ambulancia</td>
-              <td>&mdash;</td><td>1 por evento</td>
+              <td class="k">Asistencia en ambulancia por emergencia vial<br><small style="font-weight:400;color:var(--text-soft)">Paramédico en el sitio del evento (valoración y estabilización básica). <b style="color:var(--text)">No incluye traslado</b> a clínicas u hospitales.</small></td>
+              <td>N/A</td><td>2 por año<br><small style="color:var(--text-soft)">1 por evento</small></td>
             </tr>
           </tbody>
         </table>
       </div>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--text-soft)"><b style="font-family:var(--f-head);color:var(--cyan)">Ámbito:</b> servicio <b>24/7</b> en Ecuador, perímetro urbano de principales ciudades · <b>Excluye Galápagos</b> · No opera bajo modalidad de reembolso.</p>
     </div>
   </div>
 
-  <div class="nota info" data-unit>
-    <span class="nt">Ámbito territorial</span>
-    Servicio <b>24/7</b> en Ecuador, perímetro urbano de principales ciudades. <b>Excluye Galápagos.</b> No opera bajo modalidad de reembolso.
+  <!-- CERRAJERÍA VIAL (Anexo Addiuva: Auxilio vial · Apertura de puerta) -->
+  <div class="nota go" data-unit style="margin-top:12px">
+    <span class="nt">Cerrajería vial &mdash; apertura de puerta <span style="font-weight:600;text-transform:none;letter-spacing:0;color:var(--text-dim)">(dentro de Auxilio vial: $50 · 3 eventos al año)</span></span>
+    <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:14px;margin-top:4px;font-size:13.5px;line-height:1.45">
+      <div><b>Cubre:</b> se envía un proveedor especializado para abrir el vehículo cuando las <b>llaves quedaron adentro</b>, se <b>extraviaron</b> o no hay forma de acceder, sin comprometer la integridad del vehículo.</div>
+      <div style="color:var(--text-soft)"><b style="color:var(--red-d)">No cubre:</b> duplicado, programación o reemplazo de llaves / sistemas electrónicos · daños previos en cerraduras o puertas · aperturas con riesgo de daño o que requieran desarme · vehículos modificados o con seguridad no convencional · zonas de difícil acceso o riesgo · actos ilícitos o fraude.</div>
+    </div>
   </div>
+
 
 </section>
 
 <!-- ══ 05 · PROTOCOLO ROBO ══ -->
 <section id="robo">
   <div class="sec-head">
-    <span class="sec-num">06</span>
     <h2>Protocolo de emergencia: vehiculo robado</h2>
     <span class="shn">5 fases. Prioridad maxima.</span>
   </div>
@@ -1192,14 +1035,12 @@ footer a:hover{color:var(--cyan)}
 <!-- ══ 06 · PLANTILLA CORREO FINANCIERAS ══ -->
 <section id="plantilla">
   <div class="sec-head">
-    <span class="sec-num">07</span>
     <h2>Plantilla &mdash; Respuesta a financieras</h2>
     <span class="shn">Copiar, completar y responder al mismo hilo.</span>
   </div>
 
   <div class="fase" data-unit>
     <div class="fase-head">
-      <span class="fase-num" style="border-color:var(--vio);color:var(--vio)">PLANTILLA</span>
       <h3>Respuesta de bloqueo a financieras</h3>
     </div>
     <div class="fase-body">
@@ -1208,30 +1049,27 @@ footer a:hover{color:var(--cyan)}
         <!-- COLUMNA IZQUIERDA: plantilla copiable -->
         <div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)">Plantilla de texto</span>
-            <button onclick="copyPlantilla(this)"
-              style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
-                     padding:5px 12px;border-radius:6px;border:1px solid var(--vio);background:var(--vio-lite);
-                     color:var(--vio);cursor:pointer;font-weight:600;transition:.15s;display:flex;align-items:center;gap:5px">
+            <span style="font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--text-dim)">Plantilla de texto</span>
+            <button class="pbtn primary" onclick="copyPlantilla(this)">
               <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="1" width="10" height="12" rx="1.5"/><path d="M3 4H2a1 1 0 00-1 1v10a1 1 0 001 1h9a1 1 0 001-1v-1"/></svg>
               Copiar plantilla
             </button>
           </div>
-          <div style="background:var(--card);border-radius:10px;border:1.5px solid #DDD6FE;
-                      font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:2;padding:16px 18px;color:var(--text)">
-            <div><span style="color:var(--text-dim)">Expediente:</span> <span style="color:#C0C8DE">____________</span></div>
-            <div><span style="color:var(--text-dim)">Asistencia:</span> <span style="color:#C0C8DE">____________</span></div>
-            <div><span style="color:var(--text-dim)">Afiliado:</span> <span style="color:#C0C8DE">____________</span></div>
-            <div><span style="color:var(--text-dim)">C.I.:</span> <span style="color:#C0C8DE">____________</span></div>
+          <div style="background:var(--card);border-radius:var(--r);border:1px solid var(--border);
+                      font-family:var(--f-mono);font-size:12.5px;line-height:2;padding:16px 18px;color:var(--text)">
+            <div><span style="color:var(--text-dim)">Expediente:</span> <span style="color:var(--border-s)">____________</span></div>
+            <div><span style="color:var(--text-dim)">Asistencia:</span> <span style="color:var(--border-s)">____________</span></div>
+            <div><span style="color:var(--text-dim)">Afiliado:</span> <span style="color:var(--border-s)">____________</span></div>
+            <div><span style="color:var(--text-dim)">C.I.:</span> <span style="color:var(--border-s)">____________</span></div>
             <div><span style="color:var(--text-dim)">Cuenta:</span> <span style="color:var(--cyan-d);font-weight:600">CARCONNECT S.A.</span></div>
             <div><span style="color:var(--text-dim)">Plan:</span> <span style="color:var(--cyan-d);font-weight:600">ASISTENCIA VIAL CARCONNECT</span></div>
-            <div><span style="color:var(--text-dim)">Servicio:</span> BLOQUEO / DESBLOQUEO <span style="font-size:10px;color:var(--amber-d);font-style:italic">(elegir solo uno al enviar)</span></div>
+            <div><span style="color:var(--text-dim)">Servicio:</span> BLOQUEO / DESBLOQUEO <span style="font-size:12px;color:var(--amber-d);font-style:italic">(elegir solo uno al enviar)</span></div>
             <div style="margin-top:4px"><span style="color:var(--text-dim)">Ubicación de la ejecución:</span></div>
-            <div style="color:var(--green-d)">https://maps.app.goo.gl/<span style="color:#C0C8DE">...</span></div>
+            <div style="color:var(--green-d)">https://maps.app.goo.gl/<span style="color:var(--border-s)">...</span></div>
           </div>
-          <div style="margin-top:8px;background:#F0FAFF;border:1px dashed #BAE6FD;border-radius:8px;
+          <div style="margin-top:8px;background:var(--surface);border:1px dashed var(--border-s);border-radius:var(--r);
                       padding:9px 13px;display:flex;align-items:center;gap:8px">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0077A8" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
             <span style="font-size:12.5px;color:var(--cyan-d)">Adjuntar captura del apagado remoto en plataforma</span>
           </div>
         </div>
@@ -1241,12 +1079,12 @@ footer a:hover{color:var(--cyan)}
           <div class="esc c-vio">
             <span class="esc-label">Correo &mdash; Credenciales</span>
             <div style="margin:6px 0 3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);min-width:82px">Correo</span>
-              <code style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;color:var(--text);word-break:break-all">recuperaciones@carconnect.com.ec</code>
+              <span style="font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--text-dim);min-width:82px">Correo</span>
+              <code style="font-family:var(--f-mono);font-size:11.5px;font-weight:600;color:var(--text);word-break:break-all">recuperaciones@carconnect.com.ec</code>
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);min-width:82px">Contraseña</span>
-              <code style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--text)">Addiuva2026</code>
+              <span style="font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--text-dim);min-width:82px">Contraseña</span>
+              <code style="font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--text)">Addiuva2026</code>
             </div>
           </div>
           <div class="esc c-cyan">
@@ -1267,7 +1105,6 @@ footer a:hover{color:var(--cyan)}
 <!-- ══ 08 · DOCUMENTACIÓN ══ -->
 <section id="documentos">
   <div class="sec-head">
-    <span class="sec-num">08</span>
     <h2>Documentación</h2>
     <span class="shn">Protocolos y anexos en PDF.</span>
   </div>
