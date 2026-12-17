@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Carconnect · Capacitacion</title>
+<title>Carconnect · Capacitación</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F3460'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-size='10' font-weight='800' fill='%2300B4D8'%3ECC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,8 +65,8 @@ p{margin:0 0 8px}
 main{padding:0}
 section{display:none;padding:20px 0 8px}
 section.tab-active{display:block}
-:is(#bloqueo,#plataforma,#addiuva,#robo,#plantilla,#documentos){font-size:14px}
-:is(#bloqueo,#plataforma,#addiuva,#robo,#plantilla,#documentos)
+:is(#bloqueo,#plataforma,#addiuva,#robo,#documentos){font-size:14px}
+:is(#bloqueo,#plataforma,#addiuva,#robo,#documentos)
   :is(p,.st-body,.st-title,ul.lst li,.lead,.nota,table,details.acc summary,.fase-big .fb .fdesc){font-size:14px}
 
 /* Encabezado de sección */
@@ -298,6 +298,31 @@ ul.cov b{color:var(--text)}
 .pdf-sm{width:100%;height:460px;border:none;display:block;background:#525659}
 .pdf-lg{width:100%;height:740px;border:none;display:block;background:#525659}
 
+/* Hover y pulsación de todo lo clickeable */
+a:not(.pbtn){color:var(--ink);text-decoration:underline;text-decoration-color:var(--border-s);
+  text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .15s,color .15s}
+a:not(.pbtn):hover{color:var(--ink-2);text-decoration-color:currentColor;text-decoration-thickness:2px}
+.tab-btn:hover:not(.active){border-bottom-color:var(--border-s)}
+.tab-btn:active{color:var(--ink-2)}
+.subtab-btn:hover:not(.active){background:var(--surface)}
+.subtab-btn:active,.car-thumb:active{transform:scale(.97)}
+.pbtn{transition:background .15s,border-color .15s,color .15s,transform .15s}
+.pbtn:hover{transform:translateY(-1px);background:var(--surface)}
+.pbtn.primary:hover{background:var(--ink-2)}
+.pbtn:active{transform:translateY(0) scale(.98)}
+details.acc summary{transition:background .15s}
+details.acc summary:hover{background:var(--surface)}
+details.acc[open] summary{border-bottom:1px solid var(--border)}
+#saludo .gal-card{transition:border-color .15s}
+#saludo .gal-card:hover{border-color:var(--ink)}
+#saludo .gal-card .gal-img{transition:transform .25s ease}
+#saludo .gal-card:hover .gal-img{transform:scale(1.03)}
+.car-track .gal-card:hover .gal-img{opacity:1}
+.car-track .gal-card .gal-img:hover{filter:brightness(.97)}
+.car-thumb:hover:not(.active){opacity:.9;border-color:var(--border-s)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}
+  .pbtn:hover,.pbtn:active,.subtab-btn:active,.car-thumb:active,#saludo .gal-card:hover .gal-img{transform:none!important}}
+
 /* App */
 .app-shell{display:flex;flex-direction:column;height:100vh}
 .tab-panel{flex:1;overflow-y:auto;background:var(--bg);min-height:0}
@@ -348,7 +373,6 @@ ul.cov b{color:var(--text)}
   <button class="tab-btn" onclick="switchTab('plataforma')">Plataforma</button>
   <button class="tab-btn" onclick="switchTab('addiuva')">Asistencia vial</button>
   <button class="tab-btn" onclick="switchTab('robo')">Protocolo robo</button>
-  <button class="tab-btn" onclick="switchTab('plantilla')">Plantilla</button>
   <button class="tab-btn" onclick="switchTab('documentos')">Documentación</button>
 </nav>
 
@@ -359,7 +383,7 @@ ul.cov b{color:var(--text)}
 <section id="saludo">
   <div class="sec-head">
     <h2>Saludo y Registro SOA</h2>
-    <span class="shn">Apertura de llamada + creacion de asistencia.</span>
+    <span class="shn">Apertura de llamada + creación de asistencia.</span>
   </div>
 
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start">
@@ -372,13 +396,13 @@ ul.cov b{color:var(--text)}
         </div>
         <div class="speech-body" style="padding:14px 18px">
           <p class="speech-line" style="font-size:13px;line-height:1.6;margin-bottom:8px">
-            <em>Buenos dias / tardes / noches,</em> gracias por comunicarse con
+            <em>Buenos días / tardes / noches,</em> gracias por comunicarse con
             <span class="hl">Asistencia Vial Carconnect</span>, le saluda <em>Xxxx Xxxx</em>.
-            &iquest;Con quien tengo el gusto de hablar? y &iquest;como puedo servirle?
+            &iquest;Con quién tengo el gusto de hablar? y &iquest;cómo puedo servirle?
           </p>
           <hr class="speech-divider" style="margin:10px 0">
           <p class="speech-line" style="font-size:13px;line-height:1.6;margin-bottom:0">
-            Esta llamada <span class="hl">esta siendo grabada</span> para efectos de control de calidad.
+            Esta llamada <span class="hl">está siendo grabada</span> para efectos de control de calidad.
           </p>
         </div>
       </div>
@@ -410,7 +434,7 @@ ul.cov b{color:var(--text)}
       </div>
       <div style="margin-top:2px">
         <div style="font-size:13px;color:var(--text-dim);margin-bottom:4px">Pantalla SOA &mdash; servicio <b style="color:var(--text-soft)">Bloqueo y desbloqueo</b> (click para ampliar)</div>
-        <div class="gal-card" onclick="openLb('img/cap-soa.png','Pantalla SOA — validacion y creacion de asistencia')" style="border-radius:var(--r);overflow:hidden">
+        <div class="gal-card" onclick="openLb('img/cap-soa.png','Pantalla SOA — validación y creación de asistencia')" style="border-radius:var(--r);overflow:hidden">
           <img class="gal-img" src="img/cap-soa.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Pantalla SOA" style="aspect-ratio:unset;height:190px;object-fit:contain;background:var(--surface)">
           <div class="gal-img-ph" style="display:none"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>cap-soa.png</span></div>
         </div>
@@ -424,7 +448,7 @@ ul.cov b{color:var(--text)}
 <section id="bloqueo">
   <div class="sec-head">
     <h2>Protocolo de bloqueo y desbloqueo</h2>
-    <span class="shn">Verificacion obligatoria antes de ejecutar.</span>
+    <span class="shn">Verificación obligatoria antes de ejecutar.</span>
   </div>
 
   <div class="nota stop" data-unit>
@@ -436,28 +460,28 @@ ul.cov b{color:var(--text)}
   <!-- MAPA BLOQUEO -->
   <div class="fase" data-unit>
     <div class="fase-head">
-      <h3>Fase A &mdash; Validacion del cliente</h3>
+      <h3>Fase A &mdash; Validación del cliente</h3>
     </div>
     <div class="fase-body">
       <div class="esc-grid">
         <div class="esc c-cyan">
-          <span class="esc-label">Paso 1 &mdash; Busqueda en sistema</span>
-          Solicitar <b>chasis, placa o cedula</b> para verificar en SOA. Si no valida, revisar en <b>plataforma</b> (ver regla en <em>Saludo y SOA</em>).
+          <span class="esc-label">Paso 1 &mdash; Búsqueda en sistema</span>
+          Solicitar <b>chasis, placa o cédula</b> para verificar en SOA. Si no valida, revisar en <b>plataforma</b> (ver regla en <em>Saludo y SOA</em>).
         </div>
         <div class="esc c-cyan">
-          <span class="esc-label">Paso 2 &mdash; Validacion de identidad</span>
+          <span class="esc-label">Paso 2 &mdash; Validación de identidad</span>
           Confirmar con el <b>titular</b> (no familiares ni terceros):
           <ul class="lst" style="margin:6px 0 0">
-            <li>Correo electronico</li>
-            <li>Numero de celular</li>
+            <li>Correo electrónico</li>
+            <li>Número de celular</li>
             <li>Fecha de nacimiento</li>
           </ul>
         </div>
         <div class="esc c-cyan">
           <span class="esc-label">Paso 3 &mdash; Registrar motivo</span>
-          Solicitar al cliente la razon del bloqueo: robo, zona peligrosa, precaucion, etc.
+          Solicitar al cliente la razón del bloqueo: robo, zona peligrosa, precaución, etc.
           <div style="background:var(--green-lite);border-radius:4px;padding:7px 10px;margin-top:8px;font-size:13px;line-height:1.45">
-            <b>Bloqueo de prueba: se avanza.</b> Informar que si se piden bloqueos <b>recurrentes</b> pueden presentarse problemas en el vehiculo.
+            <b>Bloqueo de prueba: se avanza.</b> Informar que si se piden bloqueos <b>recurrentes</b> pueden presentarse problemas en el vehículo.
           </div>
         </div>
       </div>
@@ -473,13 +497,13 @@ ul.cov b{color:var(--text)}
   <!-- ESCENARIOS BLOQUEO -->
   <div class="fase" data-unit>
     <div class="fase-head">
-      <h3>Fase B &mdash; Evaluacion tecnica (3 escenarios)</h3>
+      <h3>Fase B &mdash; Evaluación técnica (3 escenarios)</h3>
     </div>
     <div class="fase-body">
       <div class="esc-grid">
 
         <div class="esc c-cyan">
-          <span class="esc-label">Escenario 1 &mdash; Vehiculo con senal (seguridad / robo)</span>
+          <span class="esc-label">Escenario 1 &mdash; Vehículo con señal (seguridad / robo)</span>
           <p style="font-size:12px;color:var(--text-dim);margin:0 0 8px">Verificar velocidad en GPS antes de actuar:</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
             <div style="background:var(--green-lite);border-radius:4px;padding:8px 10px">
@@ -498,19 +522,19 @@ ul.cov b{color:var(--text)}
             </div>
           </div>
           <div class="nota info" style="margin-top:8px">
-            <span class="nt">Tiempo de activacion</span>
+            <span class="nt">Tiempo de activación</span>
             El comando de desbloqueo tarda <b>10 minutos</b> en activarse. Informar al cliente.
           </div>
         </div>
 
         <div class="esc c-amber">
-          <span class="esc-label">Escenario 2 &mdash; Sin senal (subsuelo / sombra)</span>
+          <span class="esc-label">Escenario 2 &mdash; Sin señal (subsuelo / sombra)</span>
           <div class="steps">
             <div class="st"><div class="st-n"></div><div class="st-body">
-              <b>Sin senal GPS = imposible ejecutar el bloqueo.</b> Notificar al cliente.
+              <b>Sin señal GPS = imposible ejecutar el bloqueo.</b> Notificar al cliente.
             </div></div>
             <div class="st"><div class="st-n"></div><div class="st-body">
-              Recomendacion: si sabe que ingresara a un subsuelo y quiere dejar el auto bloqueado, debe notificar a Carconnect <b>antes de ingresar</b>.
+              Recomendación: si sabe que ingresará a un subsuelo y quiere dejar el auto bloqueado, debe notificar a Carconnect <b>antes de ingresar</b>.
             </div></div>
           </div>
         </div>
@@ -519,13 +543,13 @@ ul.cov b{color:var(--text)}
           <span class="esc-label">Escenario 3 &mdash; Solicitud de financiera / banco (mora)</span>
           <div class="steps">
             <div class="st"><div class="st-n"></div><div class="st-body">
-              <b>Horario:</b> Unicamente entre las <b>12:00 AM y las 03:00 AM</b>.
+              <b>Horario:</b> Únicamente entre las <b>12:00 AM y las 03:00 AM</b>.
             </div></div>
             <div class="st"><div class="st-n"></div><div class="st-body">
-              <b>Ubicacion:</b> Validar que el auto este en lugar seguro (domicilio, estacionamiento). NUNCA en zonas rojas.
+              <b>Ubicación:</b> Validar que el auto esté en lugar seguro (domicilio, estacionamiento). NUNCA en zonas rojas.
             </div></div>
             <div class="st"><div class="st-n"></div><div class="st-body">
-              <b>Tiempo de espera:</b> El vehiculo debe llevar al menos <b>1 hora parado</b> antes de lanzar el comando.
+              <b>Tiempo de espera:</b> El vehículo debe llevar al menos <b>1 hora parado</b> antes de lanzar el comando.
             </div></div>
           </div>
         </div>
@@ -537,19 +561,19 @@ ul.cov b{color:var(--text)}
   <!-- MAPA DESBLOQUEO -->
   <div class="fase" data-unit>
     <div class="fase-head">
-      <h3>Protocolo de desbloqueo &mdash; segun origen del bloqueo</h3>
+      <h3>Protocolo de desbloqueo &mdash; según origen del bloqueo</h3>
     </div>
     <div class="fase-body">
       <div class="cmap">
-        <span class="cmap-title">Decision segun quien solicito el bloqueo original</span>
+        <span class="cmap-title">Decisión según quién solicitó el bloqueo original</span>
         <div class="esc-grid">
           <div class="esc c-cyan">
             <span class="esc-label">Caso A &mdash; Bloqueo por el cliente</span>
             <div class="steps">
-              <div class="st"><div class="st-n"></div><div class="st-body">Cliente llama a las lineas de Carconnect.</div></div>
+              <div class="st"><div class="st-n"></div><div class="st-body">Cliente llama a las líneas de Carconnect.</div></div>
               <div class="st"><div class="st-n"></div><div class="st-body">Solicitar <b>obligatoriamente la palabra clave</b> acordada al momento del bloqueo.</div></div>
               <div class="st"><div class="st-n"></div><div class="st-body">Validada la clave: enviar comando de desbloqueo.</div></div>
-              <div class="st"><div class="st-n"></div><div class="st-body">Informar que el vehiculo estara activo en <b>10 minutos</b>.</div></div>
+              <div class="st"><div class="st-n"></div><div class="st-body">Informar que el vehículo estará activo en <b>10 minutos</b>.</div></div>
             </div>
           </div>
           <div class="esc c-red">
@@ -559,10 +583,10 @@ ul.cov b{color:var(--text)}
               Carconnect no puede desbloquear sin orden de la entidad financiera.
             </div>
             <div class="steps">
-              <div class="st"><div class="st-n"></div><div class="st-body">Informar al cliente que el vehiculo fue bloqueado por solicitud formal del banco.</div></div>
-              <div class="st"><div class="st-n"></div><div class="st-body">Indicar que debe ponerse al dia con los pagos directamente con el banco.</div></div>
-              <div class="st"><div class="st-n"></div><div class="st-body">Una vez el banco envie la orden formal a Carconnect, se ejecuta el desbloqueo.</div></div>
-              <div class="st"><div class="st-n"></div><div class="st-body">Tiempo de respuesta: maximo <b>12 horas</b> desde la recepcion de la orden.</div></div>
+              <div class="st"><div class="st-n"></div><div class="st-body">Informar al cliente que el vehículo fue bloqueado por solicitud formal del banco.</div></div>
+              <div class="st"><div class="st-n"></div><div class="st-body">Indicar que debe ponerse al día con los pagos directamente con el banco.</div></div>
+              <div class="st"><div class="st-n"></div><div class="st-body">Una vez el banco envíe la orden formal a Carconnect, se ejecuta el desbloqueo.</div></div>
+              <div class="st"><div class="st-n"></div><div class="st-body">Tiempo de respuesta: máximo <b>12 horas</b> desde la recepción de la orden.</div></div>
             </div>
           </div>
         </div>
@@ -570,33 +594,62 @@ ul.cov b{color:var(--text)}
     </div>
   </div>
 
-  <!-- CREDENCIALES FINANCIERAS -->
+  <!-- SOLICITUDES DE FINANCIERAS: correo, credenciales y respuesta con plantilla -->
   <div class="fase" data-unit>
     <div class="fase-head">
-      <h3>Credenciales &mdash; Solicitudes de bloqueo de financieras</h3>
+      <h3>Solicitudes de bloqueo de financieras &mdash; correo y respuesta</h3>
     </div>
     <div class="fase-body">
-      <p style="font-size:13px;color:var(--text-soft);margin-bottom:14px">Revisar <b>diariamente</b> las solicitudes de bloqueo remitidas por la financiera en el siguiente correo:</p>
-      <div class="esc-grid">
-        <div class="esc c-vio">
-          <span class="esc-label">Credenciales de acceso</span>
-          <div style="margin:8px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <span style="font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--text-dim);min-width:90px">Correo</span>
-            <code style="font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--text)">recuperaciones@carconnect.com.ec</code>
+      <p style="color:var(--text-soft);margin-bottom:14px">Revisar <b>diariamente</b> las solicitudes de bloqueo que envía la financiera al correo de abajo. Una vez ejecutado el bloqueo, responder con la plantilla.</p>
+      <div class="plantilla-cols" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+
+        <!-- Plantilla copiable -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span class="esc-label" style="margin:0">Plantilla de respuesta</span>
+            <button class="pbtn primary" onclick="copyPlantilla(this)">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="1" width="10" height="12" rx="1.5"/><path d="M3 4H2a1 1 0 00-1 1v10a1 1 0 001 1h9a1 1 0 001-1v-1"/></svg>
+              Copiar plantilla
+            </button>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <span style="font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--text-dim);min-width:90px">Contraseña</span>
-            <code style="font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--text)">Addiuva2026</code>
+          <div style="background:var(--card);border-radius:var(--r);border:1px solid var(--border);
+                      font-family:var(--f-mono);font-size:12.5px;line-height:2;padding:16px 18px;color:var(--text)">
+            <div><span style="color:var(--text-dim)">Expediente:</span> <span style="color:var(--border-s)">____________</span></div>
+            <div><span style="color:var(--text-dim)">Asistencia:</span> <span style="color:var(--border-s)">____________</span></div>
+            <div><span style="color:var(--text-dim)">Afiliado:</span> <span style="color:var(--border-s)">____________</span></div>
+            <div><span style="color:var(--text-dim)">C.I.:</span> <span style="color:var(--border-s)">____________</span></div>
+            <div><span style="color:var(--text-dim)">Cuenta:</span> <span style="color:var(--cyan-d);font-weight:600">CARCONNECT S.A.</span></div>
+            <div><span style="color:var(--text-dim)">Plan:</span> <span style="color:var(--cyan-d);font-weight:600">ASISTENCIA VIAL CARCONNECT</span></div>
+            <div><span style="color:var(--text-dim)">Servicio:</span> BLOQUEO / DESBLOQUEO <span style="font-size:12px;color:var(--amber-d);font-style:italic">(elegir solo uno al enviar)</span></div>
+            <div style="margin-top:4px"><span style="color:var(--text-dim)">Ubicación de la ejecución:</span></div>
+            <div style="color:var(--green-d)">https://maps.app.goo.gl/<span style="color:var(--border-s)">...</span></div>
           </div>
         </div>
-        <div class="esc c-cyan">
-          <span class="esc-label">Procedimiento post-bloqueo</span>
-          <p style="font-size:13px;color:var(--text-soft);margin:0 0 8px">Una vez realizado el bloqueo, se debe <b>responder al mismo correo</b> mediante el cual se recibió la solicitud:</p>
-          <ul class="lst" style="margin:0">
-            <li>Adjuntar <b>captura de pantalla</b> que confirme la ejecución del bloqueo.</li>
-            <li>Mantener a <b>todos los destinatarios originales</b> en copia para asegurar la trazabilidad y seguimiento.</li>
-          </ul>
+
+        <!-- Credenciales + procedimiento -->
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="esc">
+            <span class="esc-label">Credenciales del correo</span>
+            <div style="margin:6px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <span style="font-weight:600;font-size:12.5px;color:var(--text-dim);min-width:82px">Correo</span>
+              <code style="font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--text);word-break:break-all">recuperaciones@carconnect.com.ec</code>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <span style="font-weight:600;font-size:12.5px;color:var(--text-dim);min-width:82px">Contraseña</span>
+              <code style="font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--text)">Addiuva2026</code>
+            </div>
+          </div>
+          <div class="esc">
+            <span class="esc-label">Procedimiento post-bloqueo</span>
+            <div class="steps">
+              <div class="st"><div class="st-n"></div><div class="st-body">Responder al <b>mismo hilo</b> del correo en que llegó la solicitud.</div></div>
+              <div class="st"><div class="st-n"></div><div class="st-body"><b>Copiar la plantilla</b>, completar los datos y dejar <b>solo un servicio</b> (bloqueo o desbloqueo).</div></div>
+              <div class="st"><div class="st-n"></div><div class="st-body">Adjuntar la <b>captura del apagado remoto</b> en plataforma.</div></div>
+              <div class="st"><div class="st-n"></div><div class="st-body">Mantener a <b>todos los destinatarios originales</b> en copia para la trazabilidad.</div></div>
+            </div>
+          </div>
         </div>
+
       </div>
     </div>
   </div>
@@ -642,7 +695,7 @@ ul.cov b{color:var(--text)}
   <!-- HERRAMIENTAS -->
   <div class="fase" data-unit>
     <div class="fase-head">
-      <h3>Herramientas y navegacion</h3>
+      <h3>Herramientas y navegación</h3>
     </div>
     <div class="fase-body">
       <div class="esc-grid">
@@ -651,11 +704,11 @@ ul.cov b{color:var(--text)}
           <p style="font-size:13px;margin:0;color:var(--text-soft)">Herramienta para <b>todos los clientes</b>. Permite saber en que parte del proceso se encuentra el cliente. Si el dispositivo no ha sido instalado, el cliente debe contactar a su asesor.</p>
         </div>
         <div class="esc c-cyan">
-          <span class="esc-label">Validacion de identidad</span>
-          <p style="font-size:13px;margin:0;color:var(--text-soft)">Buscar por: <b>nombre, numero de cedula, placa o chasis</b>. Normalmente los vehiculos se entregan con dispositivo instalado.</p>
+          <span class="esc-label">Validación de identidad</span>
+          <p style="font-size:13px;margin:0;color:var(--text-soft)">Buscar por: <b>nombre, número de cédula, placa o chasis</b>. Normalmente los vehículos se entregan con dispositivo instalado.</p>
         </div>
         <div class="esc c-cyan">
-          <span class="esc-label">Linea de consultas</span>
+          <span class="esc-label">Línea de consultas</span>
           <p style="font-size:22px;font-weight:700;font-family:var(--f-mono);color:var(--cyan-d);margin:4px 0 0">1800 89 89</p>
           <p style="font-size:13px;color:var(--text-soft);margin:4px 0 0">Asistencias, reportes de robo y solicitudes de bloqueo / desbloqueo.</p>
         </div>
@@ -663,7 +716,7 @@ ul.cov b{color:var(--text)}
 
       <!-- MAPA NAVEGACION PLATAFORMA -->
       <details class="acc" style="margin-top:10px">
-        <summary>Flujo de navegacion en plataforma GPS</summary>
+        <summary>Flujo de navegación en plataforma GPS</summary>
         <div class="acc-body">
           <div class="steps" style="margin-top:4px">
             <div class="st"><div class="st-n"></div><div class="st-body">Buscar cliente por placa, cédula, chasis o nombre</div></div>
@@ -676,8 +729,8 @@ ul.cov b{color:var(--text)}
       </details>
 
       <div class="nota warn" style="margin-top:14px">
-        <span class="nt">Robo sin senal</span>
-        En el boton <b>ALERTAS</b> se puede descargar un Excel con todos los links de las ultimas coordenadas emitidas para compartir con la policia.
+        <span class="nt">Robo sin señal</span>
+        En el botón <b>ALERTAS</b> se puede descargar un Excel con todos los links de las últimas coordenadas emitidas para compartir con la policía.
       </div>
     </div>
   </div>
@@ -692,27 +745,27 @@ ul.cov b{color:var(--text)}
         <div class="car-track" id="car-plat" tabindex="0" aria-label="Capturas de la plataforma: use las flechas del teclado o deslice">
 
           <div class="gal-card">
-            <img class="gal-img" src="img/cap-01.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Pantalla principal" onclick="openLb('img/cap-01.png','Pantalla principal — Vista general de organizaciones y busqueda de clientes')">
+            <img class="gal-img" src="img/cap-01.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Pantalla principal" onclick="openLb('img/cap-01.png','Pantalla principal — Vista general de organizaciones y búsqueda de clientes')">
             <div class="gal-img-ph" style="display:none"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>cap-01.png</span></div>
-            <div class="gal-cap"><b>01 — Pantalla principal</b>Vista general de organizaciones y busqueda de clientes.</div>
+            <div class="gal-cap"><b>01 — Pantalla principal</b>Vista general de organizaciones y búsqueda de clientes.</div>
           </div>
 
           <div class="gal-card">
-            <img class="gal-img" src="img/cap-02.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Busqueda de grupo" onclick="openLb('img/cap-02.png','Busqueda de grupo — Para vehiculos Volkswagen. Otras marcas: buscar por chasis')">
+            <img class="gal-img" src="img/cap-02.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Búsqueda de grupo" onclick="openLb('img/cap-02.png','Búsqueda de grupo — Para vehículos Volkswagen. Otras marcas: buscar por chasis')">
             <div class="gal-img-ph" style="display:none"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>cap-02.png</span></div>
-            <div class="gal-cap"><b>02 — Busqueda de grupo</b>Para vehiculos Volkswagen. Otras marcas: buscar por chasis.</div>
+            <div class="gal-cap"><b>02 — Búsqueda de grupo</b>Para vehículos Volkswagen. Otras marcas: buscar por chasis.</div>
           </div>
 
           <div class="gal-card">
-            <img class="gal-img" src="img/cap-03.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Busqueda por nombre" onclick="openLb('img/cap-03.png','Busqueda de autos por nombre del titular')">
+            <img class="gal-img" src="img/cap-03.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Búsqueda por nombre" onclick="openLb('img/cap-03.png','Búsqueda de autos por nombre del titular')">
             <div class="gal-img-ph" style="display:none"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>cap-03.png</span></div>
-            <div class="gal-cap"><b>03 — Busqueda de autos</b>Busqueda por nombre del titular.</div>
+            <div class="gal-cap"><b>03 — Búsqueda de autos</b>Búsqueda por nombre del titular.</div>
           </div>
 
           <div class="gal-card">
-            <img class="gal-img" src="img/cap-04.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Geolocalizacion" onclick="openLb('img/cap-04.png','Resultado de busqueda: geolocalizacion del vehiculo. AHORA = en movimiento. NO BLOQUEAR NUNCA EN MOVIMIENTO')">
+            <img class="gal-img" src="img/cap-04.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Geolocalización" onclick="openLb('img/cap-04.png','Resultado de búsqueda: geolocalización del vehículo. AHORA = en movimiento. NO BLOQUEAR NUNCA EN MOVIMIENTO')">
             <div class="gal-img-ph" style="display:none"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>cap-04.png</span></div>
-            <div class="gal-cap"><b>04 — Resultado de busqueda</b>Geolocalizacion del vehiculo. <b style="color:var(--red)">"Ahora" = en movimiento — NO BLOQUEAR.</b></div>
+            <div class="gal-cap"><b>04 — Resultado de búsqueda</b>Geolocalización del vehículo. <b style="color:var(--red)">"Ahora" = en movimiento — NO BLOQUEAR.</b></div>
           </div>
 
           <div class="gal-card">
@@ -722,19 +775,19 @@ ul.cov b{color:var(--text)}
           </div>
 
           <div class="gal-card">
-            <img class="gal-img" src="img/cap-06.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Paro de motor" onclick="openLb('img/cap-06.png','Accion: Enviar paro de motor — Unico boton para bloqueo y desbloqueo')">
+            <img class="gal-img" src="img/cap-06.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Paro de motor" onclick="openLb('img/cap-06.png','Acción: Enviar paro de motor — Único botón para bloqueo y desbloqueo')">
             <div class="gal-img-ph" style="display:none"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>cap-06.png</span></div>
             <div class="gal-cap"><b>06 — Enviar paro de motor</b>Único botón para bloqueo y desbloqueo. Aquí se finaliza la acción.</div>
           </div>
 
           <div class="gal-card">
-            <img class="gal-img" src="img/cap-07.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Boton Alertas" onclick="openLb('img/cap-07.png','Descarga de ultima ubicacion — Click en boton Alertas')">
+            <img class="gal-img" src="img/cap-07.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Botón Alertas" onclick="openLb('img/cap-07.png','Descarga de última ubicación — Click en botón Alertas')">
             <div class="gal-img-ph" style="display:none"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>cap-07.png</span></div>
             <div class="gal-cap"><b>07 — Botón Alertas</b>Click en "Alertas" para acceder a la descarga de última ubicación.</div>
           </div>
 
           <div class="gal-card">
-            <img class="gal-img" src="img/cap-08.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Descarga Excel" onclick="openLb('img/cap-08.png','Descarga Excel — Click en Descargar para obtener archivo con ubicacion en texto')">
+            <img class="gal-img" src="img/cap-08.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="Descarga Excel" onclick="openLb('img/cap-08.png','Descarga Excel — Click en Descargar para obtener archivo con ubicación en texto')">
             <div class="gal-img-ph" style="display:none"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>cap-08.png</span></div>
             <div class="gal-cap"><b>08 — Descarga Excel</b>Click en "Descargar" para obtener archivo con ubicación completa en texto.</div>
           </div>
@@ -752,7 +805,7 @@ ul.cov b{color:var(--text)}
   <!-- MARCAS -->
   <div class="fase" data-unit>
     <div class="fase-head">
-      <h3>Marcas de vehiculos en plataforma</h3>
+      <h3>Marcas de vehículos en plataforma</h3>
     </div>
     <div class="fase-body">
       <div class="brand-grid">
@@ -794,8 +847,8 @@ ul.cov b{color:var(--text)}
 
       </div>
       <div class="nota info">
-        <span class="nt">Busqueda en sistema</span>
-        Todo lo que sea <b>Volkswagen</b> se busca en la seccion "Volkswagen". Para las demas marcas, buscar por <b>chasis</b> ya que no tienen seccion propia.
+        <span class="nt">Búsqueda en sistema</span>
+        Todo lo que sea <b>Volkswagen</b> se busca en la sección "Volkswagen". Para las demás marcas, buscar por <b>chasis</b> ya que no tienen sección propia.
       </div>
     </div>
   </div>
@@ -806,28 +859,28 @@ ul.cov b{color:var(--text)}
 <section id="addiuva">
   <div class="sec-head">
     <h2>Asistencias viales</h2>
-    <span class="shn">Servicios, limites y exclusiones.</span>
+    <span class="shn">Servicios, límites y exclusiones.</span>
   </div>
 
   <div class="nota info" data-unit style="margin:0 0 12px">
     <span class="nt">Repaso de coberturas</span>
-    El plan <b>no cubre solo el bloqueo</b>: tambien incluye <b>asistencia vial</b> &mdash; grúa, auxilio vial (paso de corriente, neumático, envío de gasolina y <b>cerrajería vial</b> <span class="tag go">Incluido</span>) y ambulancia con paramédico en el sitio.
+    El plan <b>no cubre solo el bloqueo</b>: también incluye <b>asistencia vial</b> &mdash; grúa, auxilio vial (paso de corriente, neumático, envío de gasolina y <b>cerrajería vial</b> <span class="tag go">Incluido</span>) y ambulancia con paramédico en el sitio.
   </div>
 
   <!-- TABLA -->
   <div class="fase" data-unit>
     <div class="fase-head">
-      <h3>Servicios, limites y eventos</h3>
+      <h3>Servicios, límites y eventos</h3>
     </div>
     <div class="fase-body">
       <div class="tbl-wrap">
         <table>
           <thead>
-            <tr><th>Servicio</th><th>Limite</th><th>Eventos</th></tr>
+            <tr><th>Servicio</th><th>Límite</th><th>Eventos</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td class="k">Grua o Remolque<br><small style="font-weight:400;color:var(--text-soft)">Averia o accidente hasta el taller mas cercano</small></td>
+              <td class="k">Grúa o Remolque<br><small style="font-weight:400;color:var(--text-soft)">Avería o accidente hasta el taller más cercano</small></td>
               <td>$100</td><td>2 por año<br><small style="color:var(--text-soft)">1 por evento</small></td>
             </tr>
             <tr>
@@ -866,8 +919,8 @@ ul.cov b{color:var(--text)}
 <!-- ══ 05 · PROTOCOLO ROBO ══ -->
 <section id="robo">
   <div class="sec-head">
-    <h2>Protocolo de emergencia: vehiculo robado</h2>
-    <span class="shn">5 fases. Prioridad maxima.</span>
+    <h2>Protocolo de emergencia: vehículo robado</h2>
+    <span class="shn">5 fases. Prioridad máxima.</span>
   </div>
 
   <!-- MAPA FASES -->
@@ -879,20 +932,20 @@ ul.cov b{color:var(--text)}
         <div class="farrow"><div class="line"></div><div class="tip"></div></div>
         <div class="fnode action-b">FASE 1: Validar identidad del cliente</div>
         <div class="farrow"><div class="line"></div><div class="tip"></div></div>
-        <div class="fnode decision">FASE 2: Diagnosticar senal del GPS</div>
+        <div class="fnode decisión">FASE 2: Diagnosticar señal del GPS</div>
         <div class="farrow"><div class="line"></div><div class="tip"></div></div>
         <div class="fside">
           <div class="fside-col">
-            <span class="fside-lbl yes">Con senal</span>
-            <div class="fnode action-g">Evaluar velocidad &rarr; Bloquear si esta parado</div>
+            <span class="fside-lbl yes">Con señal</span>
+            <div class="fnode action-g">Evaluar velocidad &rarr; Bloquear si está parado</div>
             <div class="farrow"><div class="line"></div><div class="tip"></div></div>
             <div class="fnode action-a">Llamar ECU 911 con coordenadas en tiempo real</div>
           </div>
           <div class="fside-col">
-            <span class="fside-lbl no">Sin senal</span>
-            <div class="fnode action-r">Buscar ultima ubicacion en historial</div>
+            <span class="fside-lbl no">Sin señal</span>
+            <div class="fnode action-r">Buscar última ubicación en historial</div>
             <div class="farrow"><div class="line"></div><div class="tip"></div></div>
-            <div class="fnode action-a">Llamar ECU 911 con ultima coordenada</div>
+            <div class="fnode action-a">Llamar ECU 911 con última coordenada</div>
           </div>
         </div>
         <div class="farrow"><div class="line"></div><div class="tip"></div></div>
@@ -900,7 +953,7 @@ ul.cov b{color:var(--text)}
         <div class="farrow"><div class="line"></div><div class="tip"></div></div>
         <div class="fnode action-b">FASE 4: Monitoreo y seguimiento (72 horas)</div>
         <div class="farrow"><div class="line"></div><div class="tip"></div></div>
-        <div class="fnode end">FASE 5: Cierre + Informe Tecnico Final PDF</div>
+        <div class="fnode end">FASE 5: Cierre + Informe Técnico Final PDF</div>
       </div>
     </div>
   </details>
@@ -916,19 +969,19 @@ ul.cov b{color:var(--text)}
   <div class="fase-big" data-unit>
     <div class="fn"><span>F1</span></div>
     <div class="fb">
-      <h3>Validacion de identidad <span class="tag neu">Filtro de seguridad</span></h3>
-      <p class="fdesc">Expresar empatia inmediata y solicitar los datos de verificacion.</p>
+      <h3>Validación de identidad <span class="tag neu">Filtro de seguridad</span></h3>
+      <p class="fdesc">Expresar empatía inmediata y solicitar los datos de verificación.</p>
       <div class="esc-grid">
         <div class="esc c-cyan">
           <span class="esc-label">Preguntas principales (cualquiera)</span>
-          <ul class="lst" style="margin:0"><li>Numero de cedula o RUC del titular.</li><li>Nombre completo del propietario o usuario registrado.</li><li>Placa o numero de chasis (VIN).</li></ul>
+          <ul class="lst" style="margin:0"><li>Número de cédula o RUC del titular.</li><li>Nombre completo del propietario o usuario registrado.</li><li>Placa o número de chasis (VIN).</li></ul>
         </div>
         <div class="esc c-amber">
           <span class="esc-label">Preguntas de respaldo (para confirmar)</span>
-          <ul class="lst" style="margin:0"><li>Fecha de nacimiento del titular.</li><li>Correo electronico registrado en plataforma.</li><li>Frase o palabra clave de seguridad (si aplica).</li></ul>
+          <ul class="lst" style="margin:0"><li>Fecha de nacimiento del titular.</li><li>Correo electrónico registrado en plataforma.</li><li>Frase o palabra clave de seguridad (si aplica).</li></ul>
         </div>
       </div>
-      <div class="nota stop" style="margin-top:8px"><span class="nt">Minimo requerido</span>Al menos <b>dos datos</b> para abrir el sistema.</div>
+      <div class="nota stop" style="margin-top:8px"><span class="nt">Mínimo requerido</span>Al menos <b>dos datos</b> para abrir el sistema.</div>
     </div>
   </div>
 
@@ -939,23 +992,23 @@ ul.cov b{color:var(--text)}
   <div class="fase-big" data-unit>
     <div class="fn"><span>F2</span></div>
     <div class="fb">
-      <h3>Diagnostico de senal y plan de accion <span class="tag neu">Arbol de decision</span></h3>
+      <h3>Diagnóstico de señal y plan de acción <span class="tag neu">Árbol de decisión</span></h3>
       <div class="esc-grid">
         <div class="esc c-cyan">
-          <span class="esc-label">Escenario A &mdash; Vehiculo CON senal</span>
+          <span class="esc-label">Escenario A &mdash; Vehículo CON señal</span>
           <div class="steps">
-            <div class="st"><div class="st-n"></div><div class="st-body"><b>Evaluar bloqueo seguro:</b> revisar velocidad y ubicacion en plataforma.
+            <div class="st"><div class="st-n"></div><div class="st-body"><b>Evaluar bloqueo seguro:</b> revisar velocidad y ubicación en plataforma.
               <ul class="lst" style="margin:5px 0 0"><li><b>Detenido o baja velocidad en zona segura:</b> Enviar comando de bloqueo. Informar lugar exacto.</li><li><b>Autopista o alta velocidad:</b> NO bloquear. Monitorear trayecto.</li></ul>
             </div></div>
-            <div class="st"><div class="st-n"></div><div class="st-body"><b>Llamar a ECU 911:</b> reportar el robo y alertar si el vehiculo ya fue bloqueado o si va en movimiento (coordenadas en tiempo real).</div></div>
+            <div class="st"><div class="st-n"></div><div class="st-body"><b>Llamar a ECU 911:</b> reportar el robo y alertar si el vehículo ya fue bloqueado o si va en movimiento (coordenadas en tiempo real).</div></div>
           </div>
         </div>
         <div class="esc c-red">
-          <span class="esc-label">Escenario B &mdash; Vehiculo SIN senal</span>
+          <span class="esc-label">Escenario B &mdash; Vehículo SIN señal</span>
           <div class="steps">
-            <div class="st"><div class="st-n"></div><div class="st-body"><b>Identificar ultima ubicacion:</b> buscar en historial el ultimo punto de reporte y hora exacta del apagado.</div></div>
-            <div class="st"><div class="st-n"></div><div class="st-body"><b>Llamar a ECU 911:</b> reportar que no emite senal, dar la ultima ubicacion y alertar sobre posible desconexion.</div></div>
-            <div class="st"><div class="st-n"></div><div class="st-body"><b>Informar al cliente:</b> brindar la ultima ubicacion y confirmar que se coordino con la policia.</div></div>
+            <div class="st"><div class="st-n"></div><div class="st-body"><b>Identificar última ubicación:</b> buscar en historial el último punto de reporte y hora exacta del apagado.</div></div>
+            <div class="st"><div class="st-n"></div><div class="st-body"><b>Llamar a ECU 911:</b> reportar que no emite señal, dar la última ubicación y alertar sobre posible desconexion.</div></div>
+            <div class="st"><div class="st-n"></div><div class="st-body"><b>Informar al cliente:</b> brindar la última ubicación y confirmar que se coordinó con la policía.</div></div>
           </div>
         </div>
       </div>
@@ -969,14 +1022,14 @@ ul.cov b{color:var(--text)}
   <div class="fase-big" data-unit>
     <div class="fn"><span>F3</span></div>
     <div class="fb">
-      <h3>Notificacion y evidencia <span class="tag neu">Primeras 2 horas</span></h3>
+      <h3>Notificación y evidencia <span class="tag neu">Primeras 2 horas</span></h3>
       <details class="acc" style="margin-top:6px">
         <summary>Contenido del correo</summary>
         <div class="acc-body">
           <p class="fdesc" style="margin-bottom:6px">Plantilla: <b>"Reporte de Emergencia en Progreso"</b></p>
           <ul class="lst" style="margin:0">
-            <li>Confirmacion de recepcion del reporte (hora y fecha).</li>
-            <li>Ultima ubicacion conocida con coordenadas y mapa.</li>
+            <li>Confirmación de recepción del reporte (hora y fecha).</li>
+            <li>Última ubicación conocida con coordenadas y mapa.</li>
             <li>Link de seguimiento / acceso a la APP.</li>
           </ul>
         </div>
@@ -994,11 +1047,11 @@ ul.cov b{color:var(--text)}
         <div class="acc-body">
           <div class="esc-grid" style="margin-top:4px">
             <div class="esc c-cyan">
-              <span class="esc-label">Contacto con la policia</span>
-              Llamadas periodicas al ECU 911 para actualizar estado de la busqueda.
+              <span class="esc-label">Contacto con la policía</span>
+              Llamadas periódicas al ECU 911 para actualizar estado de la búsqueda.
             </div>
             <div class="esc c-cyan">
-              <span class="esc-label">Actualizacion al cliente</span>
+              <span class="esc-label">Actualización al cliente</span>
               Cada <b>12 o 24 horas</b> (o antes si hay novedades).
             </div>
           </div>
@@ -1011,17 +1064,17 @@ ul.cov b{color:var(--text)}
   <div class="fase-big" data-unit>
     <div class="fn"><span>F5</span></div>
     <div class="fb">
-      <h3>Cierre de caso e informe tecnico <span class="tag neu">Soporte Fiscalia</span></h3>
-      <p class="fdesc">Se emite <b>Informe Tecnico Final en PDF</b> por correo. Necesario para seguro o denuncia en Fiscalia.</p>
+      <h3>Cierre de caso e informe técnico <span class="tag neu">Soporte Fiscalía</span></h3>
+      <p class="fdesc">Se emite <b>Informe Técnico Final en PDF</b> por correo. Necesario para seguro o denuncia en Fiscalía.</p>
       <details class="acc">
         <summary>Estructura del Informe Final <span class="cnt">5 secciones</span></summary>
         <div class="acc-body">
           <ul class="lst">
             <li><b>Datos Generales:</b> Nombre del cliente, Placa, Chasis, Marca y Modelo.</li>
-            <li><b>Bitacora de Tiempos:</b> Hora de la llamada · Hora de validacion · Hora de comandos de bloqueo (si aplico) · Hora de apertura con ECU 911 y numero de incidente.</li>
-            <li><b>Resumen Tecnico:</b> Estado del GPS (online/offline), ultimas coordenadas y mapa de ruta afectada.</li>
-            <li><b>Resultado exitoso:</b> Vehiculo recuperado: lugar, estado y si quedo en patio policial.</li>
-            <li><b>Resultado no exitoso:</b> Caso cerrado en plataforma, historial adjunto para investigacion fiscal.</li>
+            <li><b>Bitácora de Tiempos:</b> Hora de la llamada · Hora de validación · Hora de comandos de bloqueo (si aplicó) · Hora de apertura con ECU 911 y número de incidente.</li>
+            <li><b>Resumen Técnico:</b> Estado del GPS (online/offline), últimas coordenadas y mapa de ruta afectada.</li>
+            <li><b>Resultado exitoso:</b> Vehículo recuperado: lugar, estado y si quedo en patio policial.</li>
+            <li><b>Resultado no exitoso:</b> Caso cerrado en plataforma, historial adjunto para investigación fiscal.</li>
           </ul>
         </div>
       </details>
@@ -1032,75 +1085,7 @@ ul.cov b{color:var(--text)}
 </section>
 
 
-<!-- ══ 06 · PLANTILLA CORREO FINANCIERAS ══ -->
-<section id="plantilla">
-  <div class="sec-head">
-    <h2>Plantilla &mdash; Respuesta a financieras</h2>
-    <span class="shn">Copiar, completar y responder al mismo hilo.</span>
-  </div>
 
-  <div class="fase" data-unit>
-    <div class="fase-head">
-      <h3>Respuesta de bloqueo a financieras</h3>
-    </div>
-    <div class="fase-body">
-      <div class="plantilla-cols" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start">
-
-        <!-- COLUMNA IZQUIERDA: plantilla copiable -->
-        <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-            <span style="font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--text-dim)">Plantilla de texto</span>
-            <button class="pbtn primary" onclick="copyPlantilla(this)">
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="1" width="10" height="12" rx="1.5"/><path d="M3 4H2a1 1 0 00-1 1v10a1 1 0 001 1h9a1 1 0 001-1v-1"/></svg>
-              Copiar plantilla
-            </button>
-          </div>
-          <div style="background:var(--card);border-radius:var(--r);border:1px solid var(--border);
-                      font-family:var(--f-mono);font-size:12.5px;line-height:2;padding:16px 18px;color:var(--text)">
-            <div><span style="color:var(--text-dim)">Expediente:</span> <span style="color:var(--border-s)">____________</span></div>
-            <div><span style="color:var(--text-dim)">Asistencia:</span> <span style="color:var(--border-s)">____________</span></div>
-            <div><span style="color:var(--text-dim)">Afiliado:</span> <span style="color:var(--border-s)">____________</span></div>
-            <div><span style="color:var(--text-dim)">C.I.:</span> <span style="color:var(--border-s)">____________</span></div>
-            <div><span style="color:var(--text-dim)">Cuenta:</span> <span style="color:var(--cyan-d);font-weight:600">CARCONNECT S.A.</span></div>
-            <div><span style="color:var(--text-dim)">Plan:</span> <span style="color:var(--cyan-d);font-weight:600">ASISTENCIA VIAL CARCONNECT</span></div>
-            <div><span style="color:var(--text-dim)">Servicio:</span> BLOQUEO / DESBLOQUEO <span style="font-size:12px;color:var(--amber-d);font-style:italic">(elegir solo uno al enviar)</span></div>
-            <div style="margin-top:4px"><span style="color:var(--text-dim)">Ubicación de la ejecución:</span></div>
-            <div style="color:var(--green-d)">https://maps.app.goo.gl/<span style="color:var(--border-s)">...</span></div>
-          </div>
-          <div style="margin-top:8px;background:var(--surface);border:1px dashed var(--border-s);border-radius:var(--r);
-                      padding:9px 13px;display:flex;align-items:center;gap:8px">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-            <span style="font-size:12.5px;color:var(--cyan-d)">Adjuntar captura del apagado remoto en plataforma</span>
-          </div>
-        </div>
-
-        <!-- COLUMNA DERECHA: credenciales + procedimiento -->
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div class="esc c-vio">
-            <span class="esc-label">Correo &mdash; Credenciales</span>
-            <div style="margin:6px 0 3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-              <span style="font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--text-dim);min-width:82px">Correo</span>
-              <code style="font-family:var(--f-mono);font-size:11.5px;font-weight:600;color:var(--text);word-break:break-all">recuperaciones@carconnect.com.ec</code>
-            </div>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-              <span style="font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--text-dim);min-width:82px">Contraseña</span>
-              <code style="font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--text)">Addiuva2026</code>
-            </div>
-          </div>
-          <div class="esc c-cyan">
-            <span class="esc-label">Procedimiento post-bloqueo</span>
-            <ul class="lst" style="margin:4px 0 0">
-              <li>Responder al <b>mismo hilo</b> en que se recibió la solicitud.</li>
-              <li>Adjuntar <b>captura de pantalla</b> que confirme el bloqueo.</li>
-              <li>Mantener a <b>todos los destinatarios originales</b> en copia para asegurar la trazabilidad.</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ══ 08 · DOCUMENTACIÓN ══ -->
 <section id="documentos">
@@ -1136,7 +1121,7 @@ ul.cov b{color:var(--text)}
     <div class="doc-card">
       <div class="doc-card-head">
         <div class="doc-card-ico"><svg viewBox="0 0 14 14"><path d="M2 1h7l3 3v9H2zM9 1v3h3M5 6h4M5 8.5h4M5 11h2"/></svg></div>
-        <div class="doc-card-name">Guia plataforma GPS — Carconnect</div>
+        <div class="doc-card-name">Guía plataforma GPS — Carconnect</div>
       </div>
       <div class="doc-card-actions">
         <a class="pbtn" href="GUIA_PLATAFORMA_GPS.pdf" target="_blank"><svg viewBox="0 0 14 14"><path d="M6 2H3a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1V9M9 2h3v3M11 2l-5 5"/></svg>Abrir</a>
